@@ -2,6 +2,8 @@
    Colours come from the wordmark: charcoal, cool grey, green to lime.
    Type: Aeonik Pro / Aeonik Mono (the fluid.glass faces) when the licensed fonts are installed, Geist as the stand-in.
    System: 3 radii (6 / 10 / 18), one accent, mono only for labels and numbers, inner radius = outer radius - padding. */
+@font-face{font-family:'Geist';font-weight:300 700;font-display:swap;src:url(../assets/fonts/geist.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:400 500;font-display:swap;src:url(../assets/fonts/geist-mono.woff2) format('woff2')}
 :root{
   --ink:#121416;--char:#1b1d20;--char2:#24272b;--bone:#eef0ec;--paper:#f8f8f5;
   --mute:#5c626a;--green:#62d33d;--lime:#aee63a;--deep:#27801a;
@@ -13,8 +15,10 @@
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--char);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:var(--sans);background:var(--char);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 body.is-loading{overflow:hidden;height:100vh}
+.no-js .rv{opacity:1;transform:none}
+video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
 img,video,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -119,7 +123,7 @@ p{text-wrap:pretty}
 .menu-side p,.menu-side .btn{opacity:0;transform:translateY(16px);transition:opacity .3s,transform .4s var(--ease),background .25s}
 .menu-open .menu-side p,.menu-open .menu-side .btn{opacity:1;transform:none;transition:opacity .8s calc(var(--d) + .25s),transform .9s var(--out) calc(var(--d) + .25s),background .25s}
 .menu-side p{color:var(--on-d)}
-.menu-tel{display:block;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.menu-tel{display:block;white-space:nowrap;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
 /* 1. Hero: one centred line of copy over the film, detail one scroll lower */
 .hero{height:158vh;background:var(--char);position:relative;color:#fff}
@@ -364,10 +368,91 @@ p{text-wrap:pretty}
 /* single-column grids must not grow past their container */
 .sec-head,.com-l,.area-l,.contact-l,.menu-side,.about-in{grid-template-columns:minmax(0,1fr)}
 
-/* Tablet and phone */
-@media (max-width:900px){
+/* Tablet (and phones held sideways): the desktop composition, resized for the width. Everything pinned to the pointer is gone. */
+@media (min-width:601px) and (max-width:1100px){
+  :root{--pad:clamp(28px,4.4vw,48px)}
+  .label{font-size:13px}
+  h2{font-size:clamp(42px,6.2vw,66px)}
+  .sec-lead{font-size:19px}
+  .pill{height:60px;padding:0 8px 0 20px}.pill-btn{width:46px;height:46px}
+  .hero{height:150vh}
+  .top-logo svg{width:148px}
+  .hero h1{top:60vh;font-size:clamp(38px,6vw,64px)}
+  .hero-info{left:var(--pad);top:109vh;grid-template-columns:1fr minmax(0,1.25fr);gap:28px}
+  .hero-info .label{white-space:nowrap}.hero-info p:last-child{font-size:20px}
+  .about{padding:clamp(170px,25vw,250px) var(--pad) 64px}
+  .about-in{max-width:88%}
+  .statement{font-size:clamp(34px,5.2vw,56px)}
+  .f1{width:20vw;left:-3%;top:5%}.f5{width:12vw;left:26%;top:3%}.f6{width:15vw;right:25%;top:5.5%}.f2{width:15vw;right:-2%;top:3.5%}.f3,.f4{display:none}
+  .facts{margin-top:80px}.fact{padding:22px 16px 8px}.fact b{font-size:clamp(54px,8.4vw,92px)}
+  .card{grid-template-columns:1fr 1.15fr;min-height:clamp(330px,44vw,470px);gap:24px}
+  .card h3{font-size:clamp(30px,4.2vw,46px)}.card p{font-size:18px}
+  .go{width:56px;height:56px}
+  .proc-panels{height:clamp(400px,58vw,600px)}
+  .pp.on{flex-grow:6}
+  .pp-t{font-size:22px}.pp-b{width:min(440px,50vw)}.pp-b b{font-size:clamp(32px,4.6vw,50px)}.pp-b>span{font-size:18px}
+  .com-pin{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:32px;align-items:stretch}
+  .com-l{align-content:center}
+  .com h2{font-size:clamp(34px,4.9vw,54px)}
+  .com-list button{font-size:clamp(23px,3.2vw,35px);padding:17px 0;white-space:nowrap}
+  .com-r{height:auto;min-height:clamp(440px,62vw,620px)}
+  .pane h3{font-size:clamp(22px,2.9vw,30px)}.pane p{font-size:17px}
+  .ba{aspect-ratio:16/10;max-height:none}
+  .ba-handle span{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .wt{padding-top:18px}.wt b{font-size:clamp(19px,2.5vw,26px)}
+  .film{height:auto}
+  .film-pin{position:static;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 32px;align-items:end;padding:clamp(80px,11vw,120px) 0 0}
+  .film-label,.film-h,.film-side{position:static;transform:none}
+  .film-label{grid-column:1/-1;margin-left:var(--pad)}
+  .film-h{margin:0 0 0 var(--pad);font-size:clamp(36px,5.4vw,58px)}
+  .film-side{margin-right:var(--pad);gap:10px}.film-side p:not(.film-k){font-size:18px}.film-side .btn{margin-top:10px}
+  .film-frame{grid-column:1/-1;position:relative;inset:auto;aspect-ratio:16/10;margin-top:14px}
+  .film-side p:not(.film-k){white-space:nowrap}
+  .film-shade,.film-toggle{display:none}
+  .area-in{gap:28px;padding-top:72px}
+  .map text{font-size:15px;letter-spacing:.02em}.map .mi text{font-size:13px}.map .hq text{font-size:16px}
+  .who-c{aspect-ratio:3/4}.who-c h3{font-size:clamp(21px,2.9vw,30px)}.who-c div{padding:clamp(14px,2vw,22px)}.who-c div>span{font-size:clamp(13.5px,1.75vw,17px);gap:8px;white-space:nowrap}
+  .contact{gap:32px}.contact h2{font-size:clamp(40px,5.9vw,62px)}
+  .frow{grid-template-columns:minmax(0,1fr)}
+  .reach div{grid-template-columns:62px minmax(0,1fr)}.reach dd{font-size:18px}
+  .foot-top{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}.foot-brand{grid-column:1/-1}
+  .foot-brand svg{width:200px}.foot-col a{padding:3px 0}.foot-word{margin-top:64px}
+  /* menu: the links across the left, services and contact in a narrower right column */
+  .menu-cols{grid-template-columns:1.15fr 1fr;align-content:start}
+  .menu-bk{grid-template-columns:1fr 1fr 1fr}
+  .menu-in{overflow-y:auto}
+  .menu-col:nth-child(1){grid-row:1/3}
+  .menu-col:nth-child(3)::before{display:none}
+  .menu-list a{font-size:clamp(28px,4.6vh,54px);line-height:1.24}
+  .menu-h{font-size:30px}.menu-sub a{font-size:17px;padding:2px 0}.menu-side p br{display:none}
+}
+/* Both: the bar stays readable over the open menu, and no seam shows between the two light sections */
+@media (max-width:1100px){
+  .menu-open .pill{background:#1b1d20}
+  .pill-now{white-space:nowrap}
+  .aff{margin-top:-1px}
+}
+/* Short wide screens: phones held sideways */
+@media (min-width:601px) and (max-width:1100px) and (max-height:480px){
+  .hero{height:190vh}.hero h1{top:48vh;font-size:clamp(30px,5vw,44px)}.hero-info{top:122vh}
+  .pill{height:50px;bottom:12px}.pill-btn{width:38px;height:38px}
+  .card{position:relative;top:0}
+  .menu-list a{font-size:24px}.menu-in{display:block;padding-bottom:76px}
+}
+/* Large tablets held sideways (iPad, iPad Pro): desktop layout, with sections that fit a 4:3 screen */
+@media (min-width:1101px) and (hover:none) and (pointer:coarse){
+  .res,.proc,.com-pin,.work,.who,.contact{padding-top:96px;padding-bottom:96px}
+  .proc-panels,.ba{margin-top:40px}.proc-panels{height:min(56vh,560px)}.ba{max-height:62vh}
+  .com-r{height:min(66vh,620px)}
+  .film-shade{background:linear-gradient(90deg,rgba(12,14,16,.62),rgba(12,14,16,.18) 45%,rgba(12,14,16,.18) 60%,rgba(12,14,16,.62))}
+  .map text{font-size:12.5px}.map .mi text{font-size:11px}
+}
+
+/* Phone */
+@media (max-width:600px){
   body{font-size:16px}
-  .pill-now{min-width:118px}
+  .pill-now{min-width:118px;font-size:11px;letter-spacing:.08em}
+  .menu-where{font-size:11px;letter-spacing:.08em;white-space:nowrap}
   .menu-bk{grid-template-columns:1fr 1fr 1fr}
   .menu-in{display:block;overflow-y:auto;padding-bottom:104px}.menu-top{height:60px}
   .menu-cols{grid-template-columns:minmax(0,1fr)}
@@ -408,11 +493,20 @@ p{text-wrap:pretty}
   .film-side{order:3;justify-items:start;text-align:left}.film-side .btn{margin-top:10px}
   .film-toggle{display:none}
   .area-in,.contact{grid-template-columns:minmax(0,1fr)}.area-l,.area-r,.contact-l{min-width:0}
-  .map{margin:0 auto}
+  .map{margin:0 auto}.map text{font-size:15px;letter-spacing:0}.map .mi text{font-size:13px}.map .hq text{font-size:17px}
   .who-grid{grid-template-columns:1fr}.who-c{aspect-ratio:5/4}
   .frow{grid-template-columns:1fr}
   .foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}
   .foot-base{flex-direction:column}
+  .film-side p:not(.film-k){white-space:nowrap}
+  .reach div{grid-template-columns:64px minmax(0,1fr)}.reach dd{font-size:17px;overflow-wrap:anywhere}
+}
+/* Small or short phones: the menu links go in two columns so Contact and Get a Quote clear the bar */
+@media (max-width:600px) and (max-height:740px){
+  .menu-top{height:52px}.menu-col{padding-top:14px}.menu-col+.menu-col{margin-top:12px}
+  .menu-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:18px}
+  .menu-list a{font-size:clamp(17px,5.4vw,21px);gap:10px;line-height:1.5;white-space:nowrap}.menu-tel{font-size:clamp(19px,5.7vw,24px)}.menu-list small{font-size:11px;letter-spacing:.06em}.menu-list a::after{display:none}
+  .menu-h{font-size:21px}.menu-sub{gap:5px;margin-top:9px}.menu-sub a{font-size:13.5px}
 }
 @media (hover:none){.film-toggle{display:none}}
 @media (prefers-reduced-motion:reduce){

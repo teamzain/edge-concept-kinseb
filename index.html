@@ -6,10 +6,17 @@
 <title>Edge Contracting | General Contractor, Metro Detroit</title>
 <meta name="description" content="Edge Contracting builds, remodels and repairs homes and small commercial spaces within 50 miles of Metro Detroit, Michigan.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.loader{display:none}body.is-loading{overflow:visible;height:auto}.rv{opacity:1;transform:none}.ln>span{transform:none}.top{opacity:1;transform:none}.hero-media{clip-path:none}</style></noscript>
+<script>
+/* Safety net: if the main script never arrives or fails, show the page anyway instead of leaving the loader up. */
+(function(){
+  function show(){var b=document.body,l=document.getElementById('loader');if(!b||!b.classList.contains('is-loading'))return;b.className='is-in is-live no-js';if(l)l.parentNode.removeChild(l)}
+  document.addEventListener('DOMContentLoaded',function(){if(!window.edgeReady)show()});
+  setTimeout(show,10000);
+})();
+</script>
 </head>
 <body class="is-loading">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="540.92" y2="0"><stop offset="0" style="stop-color:var(--lg-a,#62d33d)"/><stop offset="1" style="stop-color:var(--lg-b,#aee63a)"/></linearGradient></defs><symbol id="edge-logo" viewBox="0 0 540.92 151.6"><path transform="translate(0.000 0) scale(0.8347395)" d="M130 8H26C24.818102 8 23.64756 8.115288 22.488373 8.345864 21.329186 8.576441 20.203627 8.917876 19.111699 9.370169 18.019768 9.822461 16.982447 10.37692 15.999735 11.033546 15.017024 11.690173 14.107804 12.436351 13.272078 13.272078 12.436351 14.107804 11.690173 15.017024 11.033546 15.999736 10.37692 16.982447 9.822461 18.019768 9.370169 19.111699 8.917876 20.203627 8.576441 21.329186 8.345864 22.488373 8.115288 23.64756 7.9999997 24.818102 8 26V74C7.9999997 75.18189 8.115287 76.35243 8.345863 77.51162 8.576441 78.67081 8.917875 79.796367 9.370168 80.8883 9.82246 81.980228 10.37692 83.01755 11.033546 84.00026 11.690173 84.98297 12.436351 85.89219 13.272078 86.72792 14.107804 87.56365 15.017024 88.30982 15.999735 88.966449 16.982445 89.62307 18.019766 90.17753 19.111697 90.62982 20.203627 91.082118 21.329186 91.423549 22.488373 91.65413 23.64756 91.884708 24.818102 91.99999 26 92H130" fill="none" stroke-width="16" stroke-linejoin="round" stroke="currentColor"/>
@@ -91,7 +98,7 @@
       <div class="menu-col menu-side">
         <div class="em"><a class="menu-h" href="#contact">Contact</a></div>
         <div class="em"><a class="menu-tel" href="#contact">(313) 555-0100</a></div>
-        <p>Homes and small commercial spaces,<br>within 50 miles of Metro Detroit.</p>
+        <p>Homes and small commercial spaces, <br>within 50 miles of Metro Detroit.</p>
         <a class="btn btn-g" href="#contact">Get a Quote <span class="ar"></span></a>
       </div>
     </div>
@@ -102,7 +109,7 @@
 <!-- 1. Hero -->
 <section class="hero" id="top" data-nav="Home">
   <div class="hero-media" id="heroMedia">
-    <video id="heroVideo" muted playsinline preload="auto" data-poster="assets/img/hero-first.jpg" data-poster-m="assets/img/hero-first-m.jpg" data-src="assets/video/hero.mp4" data-src-m="assets/video/hero-m.mp4"></video>
+    <video id="heroVideo" muted playsinline preload="auto"></video>
     <div class="hero-shade"></div>
   </div>
   <header class="top">

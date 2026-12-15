@@ -3,7 +3,7 @@
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wide = () => innerWidth > 900;
+  const wide = () => innerWidth > 1100;   // same line as the tablet block in style.css
   const body = document.body;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
@@ -22,36 +22,37 @@
 
   /* ---------- Loader: logo draws, counter runs, then the hero frame opens ---------- */
   const heroV = $('#heroVideo');
-  // Phones get a small portrait cut of the hero film (1.1 MB, not the 7.3 MB full-HD file). It also starts playing muted
-  // behind the loader: phone browsers only buffer a video that is playing, so this has it ready when the loader opens.
-  const phone = matchMedia('(max-width:900px) and (orientation:portrait)').matches;
-  heroV.poster = phone ? heroV.dataset.posterM : heroV.dataset.poster;
-  heroV.src = phone ? heroV.dataset.srcM : heroV.dataset.src;
-  heroV.play().catch(() => {});
+  // Each kind of screen gets its own cut of the film: portrait phones 1.1 MB, portrait tablets 1.6 MB, landscape phones and
+  // tablets 1.6 MB, computers the 7.3 MB full-HD file. It starts playing muted behind the loader, because phone browsers
+  // only buffer a video that is playing.
+  const is = q => matchMedia(q).matches, portrait = is('(orientation:portrait)'), touch = is('(hover:none) and (pointer:coarse)');
+  const cut = portrait && is('(max-width:600px)') ? '-m' : portrait && is('(max-width:1100px)') ? '-t' : touch || !wide() ? '-l' : '';
+  heroV.muted = true; heroV.poster = `assets/img/hero-first${cut}.jpg`; heroV.src = `assets/video/hero${cut}.mp4`;
+  const tryPlay = () => { const p = heroV.play(); if (p) p.catch(() => {}); };
+  tryPlay();
+  // iPhones in Low Power Mode refuse to start any video by themselves; the first touch is allowed to.
+  if (touch) addEventListener('touchend', () => { if (heroV.paused && !heroV.ended) tryPlay(); }, { once: true, passive: true });
   $$('.ld-logo .lg-l, .ld-logo .lg-m, .ld-logo .lg-b').forEach(p => p.setAttribute('pathLength', 1));
-  let ready = false, shown = 0; const t0 = performance.now(), MIN = RM ? 300 : 2500, MAX = phone ? 10000 : 6500;
-  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-  // The loader opens once the fonts are in and enough of the film has arrived to play through without stopping:
-  // 60% of it on phones (measured, since their own 'can play through' guess is unreliable), the browser's signal on desktop.
-  let fontsOk = false, vidOk = heroV.readyState >= 4; fontsReady.then(() => fontsOk = true);
-  heroV.addEventListener('error', () => vidOk = true, { once: true });
-  if (!phone) heroV.addEventListener('canplaythrough', () => vidOk = true, { once: true });
-  const got = () => { const b = heroV.buffered, d = heroV.duration; return b.length && d ? b.end(b.length - 1) / d : 0; };
+  // The loader is there for the logo to draw, not to hold the page back. It opens as soon as the fonts are in and the browser
+  // says the film can play (readyState, polled: Safari never fills in `buffered` here), and never later than MAX.
+  // If the film is late, its first frame is already on screen as the poster, and it starts by itself when it arrives.
+  let ready = false, fontsOk = false, shown = 0; const t0 = performance.now(), MIN = RM ? 300 : cut ? 2100 : 2500, MAX = cut ? 3400 : 6500;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fontsOk = true);
   (function tick() {
     const el = performance.now() - t0, cap = ready && el > MIN ? 100 : Math.min(92, el / MIN * 92);
-    if (el > MAX || (fontsOk && (vidOk || got() >= (phone ? .6 : .9)))) ready = true;
+    if (el > MAX || (fontsOk && (heroV.readyState >= 4 || heroV.error))) ready = true;
     shown = Math.min(100, shown + Math.max(.6, (cap - shown) * .09)); if (shown > cap) shown = cap;
-    if (shown >= 100) return setTimeout(enter, 260);
+    if (shown >= 100) return setTimeout(enter, cut ? 80 : 260);
     requestAnimationFrame(tick);
   })();
   function enter() {
     body.classList.add('ld-out');
     setTimeout(() => { body.classList.remove('is-loading'); body.classList.add('is-in'); playHero(); }, 420);
-    setTimeout(() => { $('#loader').remove(); body.classList.add('is-live'); lazyMedia(); }, 2300);
+    setTimeout(() => { const l = $('#loader'); if (l) l.remove(); body.classList.add('is-live'); lazyMedia(); }, 2300);
   }
 
   /* ---------- Hero video: the house builds once, then holds on the finished frame ---------- */
-  function playHero() { try { heroV.currentTime = 0; heroV.playbackRate = 1.35; heroV.play().catch(() => {}); } catch (e) {} }
+  function playHero() { heroV.playbackRate = 1.35; if (heroV.currentTime > 0) heroV.currentTime = 0; tryPlay(); }
 
   /* ---------- Menu and floating nav ---------- */
   const menuBtn = $('#menuBtn'), menu = $('#menu');
@@ -206,8 +207,10 @@
     cards = $$('#stack .card'), mq = $('#mq'), area = $('#area'), footWord = $('#footWord'), foot = $('.foot');
   const pinP = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   const passP = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
+  let seen = '';
   function frame() {
-    const vh = innerHeight;
+    const vh = innerHeight, now = `${Math.round(scrollY)}|${innerWidth}|${vh}|${body.className}|${document.documentElement.scrollHeight}`;
+    if (now === seen) return requestAnimationFrame(frame); seen = now;   // nothing moved: leave the phone's processor alone
     // hero: the picture pushes in a little as the copy scrolls over it
     if (body.classList.contains('is-live')) heroMedia.style.setProperty('--hs', (1 + pinP(hero) * .1).toFixed(4));
     // statement + floating pictures
@@ -230,4 +233,5 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  window.edgeReady = true;   // tells the safety net in index.html that everything above ran
 })();
