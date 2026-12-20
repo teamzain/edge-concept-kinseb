@@ -2,6 +2,7 @@
 # The inner pages follow the "Westio" reference (css/west.css, js/west.js): cream page, white and charcoal cards, capital headings.
 # The home page keeps its own dark design. It is only READ here (for the logo sprite, the quote form and the service-area map,
 # so each of those is defined in one place) and is never written. Page copy is concept placeholder text.
+# Photos: every page has its own (assets/img/stock, free Unsplash photos listed in CREDITS.txt there); only Projects shows the project photos.
 import io, re
 
 def rd(p): return io.open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
@@ -172,10 +173,10 @@ REVS = [  # placeholder reviews (no faces), to be replaced with the client's rea
   (5, 'They handled the landlord’s paperwork and the permits for our office suite. We just picked the finishes.', 'Omar H.', 'Agency founder, Detroit', 'mill.jpg'),
   (5, 'Our old corner building looks like it did in the 1920s again. The before and after photos say it all.', 'Grace L.', 'Building owner, Detroit', 'corner-day.jpg'),
   (5, 'Planned maintenance on our two retail units means problems get fixed before tenants notice them.', 'Steven W.', 'Landlord, Dearborn', 'media.jpg')]
-def reviews(h='Words from homeowners and businesses.'):
+def reviews(photo, h='Words from homeowners and businesses.'):
     panes = ''.join(f'<div class="dk-p{" on" if i == 0 else ""}"><div class="stars" role="img" aria-label="{n} out of 5">{STAR * n}{STARO * (5 - n)}</div><p>“{t}”</p><div class="w-who"><b>{nm}</b><small>{role}</small></div></div>'
                     for i, (n, t, nm, role, _) in enumerate(REVS))
-    media = ''.join(f'<img class="dk-m{" on" if i == 0 else ""}" src="assets/img/{ph}" alt="" loading="lazy">' for i, (*_, ph) in enumerate(REVS))
+    media = f'<img class="still" src="assets/img/{photo}" alt="" loading="lazy">'
     return f'''<section class="w-sec wide" id="reviews" data-nav="Reviews">
   {head_('Reviews', h, cls='c')}
   <div class="w-sl rev rv" data-deck data-auto="7000" role="group" aria-roledescription="carousel" aria-label="Customer reviews">
@@ -222,21 +223,21 @@ row = lambda ic, t, p: f'<li>{ico(ic)}<b>{t}</b><p>{p}</p></li>'
 tile = lambda ph, t, p, href='projects.html': f'<a class="w-tile rv" href="{href}">{img(ph)}<b>{t}</b><span>{p}</span></a>'
 pages['about'] = page('about', 'About', 'Edge Contracting is a Metro Detroit general contractor: one accountable team for homes and small commercial spaces.', f'''
 {hero('about', 'About', 'About Edge Contracting', ['One team, from', 'first walkthrough', 'to handover.'], 'We build, remodel and repair homes and small commercial spaces within 50 miles of Metro Detroit.',
-      'corner-after.jpg', 'A restored brick corner building at night, its shopfronts lit')}
+      'stock/about-hero.jpg', 'Roof trusses going up on a new timber-framed house')}
 <section class="w-sec" id="overview" data-nav="Overview">
   {head_('Company overview', 'A general contractor for homes and small businesses.', 'New homes, remodels, additions and repairs, and the same for small commercial spaces. One accountable team runs every job, from estimate to handover.')}
   <div class="w-over">
-    <div class="w-ph rv">{img('hall.jpg', 'A restored 1920s hall with a green staircase')}</div>
+    <div class="w-ph rv">{img('stock/about-overview.jpg', 'A carpenter cutting timber on site')}</div>
     <div>
       <div class="w-nums rv">{num(50, 'mi', 'Service radius')}{num(8, '', 'Core services')}{num(2, '', 'Sectors served')}{num(1, '', 'Accountable team')}</div>
-      <div class="w-say rv"><div><p>“The person who prices your job is the person who runs it. We still work that way, and we keep our jobs close enough to visit every day.”</p><small>Our one rule <i>/ since the first crew</i></small></div><div class="w-ph">{img('kitchen-after.jpg')}</div></div>
+      <div class="w-say rv"><div><p>“The person who prices your job is the person who runs it. We still work that way, and we keep our jobs close enough to visit every day.”</p><small>Our one rule <i>/ since the first crew</i></small></div><div class="w-ph">{img('stock/about-quote.jpg')}</div></div>
     </div>
   </div>
 </section>
-{grow('What we build', 'Built for homes, shops and backyards.', 'From one bathroom to a new storefront, the same crew and the same project lead see it through.', 'See Our Projects', 'projects.html', 'res-after.jpg', 'What We Build')}
+{grow('What we build', 'Built for homes, shops and backyards.', 'From one bathroom to a new storefront, the same crew and the same project lead see it through.', 'See Our Projects', 'projects.html', 'stock/about-grow.jpg', 'What We Build')}
 <section class="w-sec wide" id="values" data-nav="How We Work">
   <div class="w-split">
-    <div class="w-ph rv">{img('mill.jpg', 'A two-storey brick office building in evening light')}</div>
+    <div class="w-ph rv">{img('stock/about-split.jpg', 'The timber frame of a new house against a blue sky')}</div>
     <div class="w-card rv">
       <p class="label">How we work</p><h2>Three things we don’t compromise on.</h2>
       <p>Every job gets the same care before, during and after the work.</p>
@@ -249,84 +250,91 @@ pages['about'] = page('about', 'About', 'Edge Contracting is a Metro Detroit gen
   </div>
 </section>
 <section class="w-sec wide flush" id="work" data-nav="Our Work">
-  {head_('Highlights', 'Where we’ve been building.', 'Homes and commercial spaces across Metro Detroit, from Ann Arbor to Mount Clemens.')}
+  {head_('What we take on', 'Four kinds of work, one team.', 'Homes and commercial spaces across Metro Detroit, from Ann Arbor to Mount Clemens.')}
   <div class="w-tiles">
-    {tile('hall.jpg', 'Grand Hall, Detroit', 'Plasterwork, stair and stained glass restored in a 1920s hall.')}
-    {tile('garage.jpg', 'Garage addition, Troy', 'A two-car garage with a finished loft above.')}
-    {tile('media.jpg', 'Living room, Dearborn', 'A built-in media wall with fireplace and shelving.')}
-    {tile('pool.jpg', 'Pool terrace, Novi', 'A stone terrace and pool, with lighting for summer evenings.')}
+    {tile('stock/about-tile-homes.jpg', 'Homes, new and remodeled', 'New builds, kitchens, baths and whole-house remodels.', 'residential.html')}
+    {tile('stock/about-tile-commercial.jpg', 'Offices, shops and storefronts', 'Ground-up builds, build-outs and retrofits.', 'commercial.html')}
+    {tile('stock/about-tile-outdoor.jpg', 'Additions and outdoor spaces', 'Rooms, basements, decks, patios and porches.', 'residential.html#additions')}
+    {tile('stock/about-tile-repairs.jpg', 'Repairs and upkeep', 'Roofs, foundations, waterproofing and planned maintenance.', 'residential.html#repairs')}
   </div>
 </section>
-{reviews()}
+{reviews('stock/about-reviews.jpg')}
 {faq('Got questions?', f'Still wondering about something? Call us at {TEL} or <a href="contact.html#quote">send us a message</a>.', [
   ('What kind of work do you take on?', 'New homes, remodels, additions and repairs, and the same for small commercial spaces: ground-up builds, build-outs, retrofits and planned upkeep.'),
   ('Which areas do you cover?', 'Homes and small commercial spaces within 50 miles of Metro Detroit. You can check your ZIP code on the contact page.'),
   ('Can we live or trade there while you work?', 'Usually, yes. Floors are protected, dust walls go up and the site is swept at the end of every day, so you can live or trade around the work.'),
   ('What does a walkthrough cost?', 'Nothing. It’s free, it’s usually booked within a week, and there’s no obligation to go ahead.')])}
-''', 'corner-after.jpg', 'hero-last.jpg')
+''', 'stock/about-hero.jpg', 'stock/about-cta.jpg')
 
 # ---------------- Residential ----------------
 pages['residential'] = page('residential', 'Residential', 'New homes, remodels, additions and structural repairs across Metro Detroit, run by one crew and one project lead.', f'''
 {hero('residential', 'Residential', 'Residential', ['New homes,', 'remodels, additions', 'and repairs.'], 'Every job is run by the same crew, with one project lead you can call from the first visit to the final walkthrough.',
-      'home-interior.jpg', 'A finished living room opening onto a terrace at dusk',
+      'stock/res-hero.jpg', 'The front entrance of a newly built white house',
       [(4, '', 'Residential services', 'house'), (6, 'wk', 'Typical kitchen remodel', 'calendar'), (1, '', 'Project lead, start to finish', 'person'), (50, 'mi', 'Service radius', 'pin')])}
 <section class="w-sec wide" id="services" data-nav="Services">
   {head_('Four residential services', 'What we build for homeowners.', 'Pick the one closest to your project. If it spans more than one, that’s normal: one team handles all of it.')}
   {svc([
-    dict(id='new', icon='house', media=img('res-after.jpg', 'A finished custom home'), title='New home construction',
+    dict(id='new', icon='house', media=img('stock/res-new-home.jpg', 'A two-storey house frame under construction'), title='New home construction',
          text='Site evaluation, design consultation and ground-up building for single-family homes, custom houses and multi-family housing.',
          incl=['Site evaluation', 'Design consultation', 'Foundations and framing', 'Finishes and handover'], pill=('Typical timeline', '6 to 12 months'), box=('Starts with', 'Site walkthrough'),
          btn='Ask About a New Home', href='contact.html?type=Residential&svc=0'),
-    dict(id='remodel', icon='roller', media=vid('remodel.mp4', 'bath.jpg'), title='Remodeling and renovations',
+    dict(id='remodel', icon='roller', media=vid('remodel.mp4', 'stock/poster-remodel.jpg'), title='Remodeling and renovations',
          text='Kitchens, bathrooms, flooring, roofing, siding, windows and doors, updated without the runaround.',
          incl=['Kitchens and bathrooms', 'Flooring', 'Roofing and siding', 'Windows and doors'], pill=('Typical timeline', '2 to 8 weeks'), box=('Starts with', 'Measure and price'),
          btn='Ask About a Remodel', href='contact.html?type=Residential&svc=1'),
-    dict(id='additions', icon='hammer', media=vid('outdoor.mp4', 'yard.jpg'), title='Additions and outdoor spaces',
+    dict(id='additions', icon='hammer', media=vid('outdoor.mp4', 'stock/poster-outdoor.jpg'), title='Additions and outdoor spaces',
          text='Room additions, finished basements and attics, plus decks, patios, porches and landscaping.',
          incl=['Room additions', 'Basements and attics', 'Decks and patios', 'Porches and landscaping'], pill=('Typical timeline', '6 to 12 weeks'), box=('Starts with', 'Plans and permits'),
          btn='Ask About an Addition', href='contact.html?type=Residential&svc=2'),
-    dict(id='repairs', icon='shield', media=vid('repair.mp4', 'roof-after.jpg'), title='Structural repairs',
+    dict(id='repairs', icon='shield', media=vid('repair.mp4', 'stock/poster-repair.jpg'), title='Structural repairs',
          text='Foundation reinforcement, waterproofing, and mold or structural remediation, handled properly the first time.',
          incl=['Foundation reinforcement', 'Waterproofing', 'Mold remediation', 'Storm damage'], pill=('Typical timeline', '1 to 4 weeks'), box=('Starts with', 'Inspection'),
          btn='Ask About a Repair', href='contact.html?type=Residential&svc=3')], 'Residential')}
 </section>
-{floats('On every home project', 'What’s always included.', 'kitchen-after.jpg', [
+{floats('On every home project', 'What’s always included.', 'stock/res-float.jpg', [
   ('doc', 'Permits and inspections handled', 'We pull the permits, book the inspections and meet the inspector on site.'),
   ('layers', 'Floors and rooms protected', 'Dust walls seal off the work area and a clear path is kept through the house.'),
   ('camera', 'A photo update every day', 'A short message from your project lead at the end of each working day.'),
   ('receipt', 'One fixed price, in writing', 'Anything that changes on site is priced in writing before work on it begins.'),
   ('person', 'One project lead', 'The person who prices your job runs it, from first visit to final walkthrough.'),
   ('shield', 'Workmanship guaranteed', 'Guaranteed in writing. If anything we built isn’t right, we come back.')], 'Always Included', 'included')}
-{ba_sec('Recent homes', 'Before and after.', 'Drag the handle across each photo to see the same spot before we started.', ['res', 'kitchen', 'roof']).replace('w-sec wide flush', 'w-sec wide')}
+<section class="w-sec wide" id="work" data-nav="Recent Homes">
+  {head_('Recent homes', 'The rooms we’re asked for most.', 'Kitchens, bathrooms and decks make up most of our home projects. The finished jobs, with before and after photos, are on the projects page.')}
+  <div class="w-tiles t3">
+    {tile('stock/res-tile-kitchen.jpg', 'Kitchens', 'New layouts, cabinets, counters and lighting.')}
+    {tile('stock/res-tile-bath.jpg', 'Bathrooms', 'Showers, tubs, tile and vanities.')}
+    {tile('stock/res-tile-deck.jpg', 'Decks and patios', 'Decks, patios, porches and landscaping.')}
+  </div>
+</section>
 {faq('Questions about home projects.', 'Anything else, call us. The project lead who picks up is the one who would run your job.', [
   ('Do you handle permits and inspections?', 'Yes. We pull the permits your project needs, book the inspections and are on site for them, so you don’t have to deal with the city.'),
   ('Can we stay in the house during a remodel?', 'Usually, yes. We seal off the work area with dust walls, protect floors and keep a clear path through the house. For a full kitchen we can set up a temporary one.'),
   ('How long does a kitchen remodel take?', 'Most kitchens take four to six weeks on site once materials are in. You get a week-by-week schedule before we start.'),
   ('How is the price set?', 'After the walkthrough you get a written scope and a fixed price. Anything that changes on site is priced in writing before work on it begins.')]).replace('class="w-sec"', 'class="w-sec flush"')}
-''', 'home-interior.jpg', 'res-after.jpg')
+''', 'stock/res-hero.jpg', 'stock/res-cta.jpg')
 
 # ---------------- Commercial ----------------
 SECTORS = ['Offices', 'Retail stores', 'Restaurants and cafés', 'Warehouses', 'Light industrial', 'Healthcare suites', 'Salons and studios', 'Mixed-use buildings']
 pages['commercial'] = page('commercial', 'Commercial', 'Ground-up builds, tenant build-outs, renovations and facilities maintenance for small commercial spaces in Metro Detroit.', f'''
 {hero('commercial', 'Commercial', 'Commercial', ['Builds, fit-outs,', 'retrofits', 'and upkeep.'], 'Offices, shops, restaurants and light industrial spaces, built and kept running around your business.',
-      'corner-after.jpg', 'A restored brick corner building with shopfronts and offices',
+      'stock/com-hero.jpg', 'A large brick commercial building on a city corner',
       [(4, '', 'Commercial services', 'hall'), (8, '', 'Sectors we know', 'store'), (1, '', 'Project lead, start to finish', 'person'), (50, 'mi', 'Service radius', 'pin')])}
 <section class="w-sec wide" id="services" data-nav="Services">
   {head_('Four commercial services', 'Space that works for your business.', 'We plan the work around your opening date, your lease and your customers, not the other way round.')}
   {svc([
-    dict(id='ground-up', icon='hall', media=img('mill.jpg', 'A brick commercial building in evening light'), title='Ground-up builds',
+    dict(id='ground-up', icon='hall', media=img('stock/com-ground-up.jpg', 'A steel-framed commercial building under construction'), title='Ground-up builds',
          text='Offices, retail stores, restaurants, warehouses, industrial facilities and healthcare spaces, built from the ground up.',
          incl=['Site work and foundations', 'Steel and framing', 'Building envelope', 'Fit-out and handover'], pill=('Planned around', 'Your opening date'), box=('Starts with', 'Site and plans'),
          btn='Ask About a New Build', href='contact.html?type=Commercial&svc=0'),
-    dict(id='build-outs', icon='store', media=vid('fitout.mp4', 'corner-day.jpg'), title='Tenant build-outs',
+    dict(id='build-outs', icon='store', media=vid('fitout.mp4', 'stock/poster-fitout.jpg'), title='Tenant build-outs',
          text='Interior layouts, commercial kitchens, storefronts and office suites, fitted to how your business runs and what your lease allows.',
          incl=['Interior layouts', 'Commercial kitchens', 'Storefronts', 'Office suites'], pill=('Planned around', 'Your lease'), box=('Starts with', 'Landlord’s fit-out guide'),
          btn='Ask About a Build-Out', href='contact.html?type=Commercial&svc=1'),
-    dict(id='retrofits', icon='hat', media=vid('reno.mp4', 'corner-after.jpg'), title='Renovations and retrofits',
+    dict(id='retrofits', icon='hat', media=vid('reno.mp4', 'stock/poster-reno.jpg'), title='Renovations and retrofits',
          text='Modernizing existing buildings, updating interiors, and adapting spaces for new uses.',
          incl=['Change of use', 'Interior updates', 'Accessibility upgrades', 'Energy retrofits'], pill=('Planned around', 'Your trading hours'), box=('Starts with', 'Building survey'),
          btn='Ask About a Renovation', href='contact.html?type=Commercial&svc=2'),
-    dict(id='maintenance', icon='wrench', media=img('hall.jpg', 'A restored hall with a green staircase'), title='Maintenance and repairs',
+    dict(id='maintenance', icon='wrench', media=img('stock/com-maintenance.jpg', 'Two workers checking the floor of an empty warehouse'), title='Maintenance and repairs',
          text='Ongoing upkeep, commercial painting and building repairs that keep your doors open.',
          incl=['Planned maintenance', 'Commercial painting', 'Building repairs', 'Call-outs'], pill=('Schedule', 'To suit the building'), box=('Starts with', 'Walk-round'),
          btn='Ask About Maintenance', href='contact.html?type=Commercial&svc=3')], 'Commercial')}
@@ -335,14 +343,21 @@ pages['commercial'] = page('commercial', 'Commercial', 'Ground-up builds, tenant
   {head_('Who we build for', 'Sectors we know.', 'Eight kinds of space we have priced, built and handed over.')}
   <ul class="w-cells">{''.join(f'<li class="rv"><small>{i + 1:02d}.</small><b>{s}</b></li>' for i, s in enumerate(SECTORS))}</ul>
 </section>
-{grow('Open on time', 'Planned around your opening date.', 'Noisy work can be scheduled early, late or over weekends, so your shop, office or restaurant stays open.', 'Request a Quote', 'contact.html?type=Commercial', 'corner-day.jpg', 'Open On Time')}
-{ba_sec('Recent commercial work', 'Woodward Corner, before and after.', 'A derelict corner block, brought back as shopfronts and offices. Drag the handle to compare.', ['corner']).replace('w-sec wide flush', 'w-sec wide')}
+{grow('Open on time', 'Planned around your opening date.', 'Noisy work can be scheduled early, late or over weekends, so your shop, office or restaurant stays open.', 'Request a Quote', 'contact.html?type=Commercial', 'stock/com-grow.jpg', 'Open On Time')}
+<section class="w-sec wide" id="work" data-nav="Recent Work">
+  {head_('Recent commercial work', 'Spaces we build and fit out.', 'Offices, shops and warehouses make up most of our commercial work. The finished jobs, with before and after photos, are on the projects page.')}
+  <div class="w-tiles t3">
+    {tile('stock/com-tile-office.jpg', 'Offices', 'Open floors, meeting rooms and office suites.')}
+    {tile('stock/com-tile-shop.jpg', 'Shops and storefronts', 'Storefronts and retail interiors.')}
+    {tile('stock/com-tile-warehouse.jpg', 'Warehouses', 'Warehouses and light industrial units.')}
+  </div>
+</section>
 {faq('Questions about commercial work.', 'Tell us your opening date first. We plan everything back from it.', [
   ('Can you work after hours or around trading?', 'Yes. Noisy work can be scheduled early, late or over weekends so your shop, office or restaurant stays open.'),
   ('Will you work to our landlord’s requirements?', 'We work from your lease and the landlord’s fit-out guide, and handle their approvals and insurance paperwork alongside the city’s permits.'),
   ('Do you offer ongoing maintenance?', 'Yes. Planned maintenance visits, commercial painting and repair call-outs, on a schedule that suits the building.'),
   ('Are you insured for commercial work?', 'Yes: general liability and workers’ comp, with certificates sent to you or your landlord before we start.')]).replace('class="w-sec"', 'class="w-sec flush"')}
-''', 'corner-after.jpg', 'mill.jpg')
+''', 'stock/com-hero.jpg', 'stock/com-cta.jpg')
 
 # ---------------- Projects ----------------
 ALL = [  # photo, name, kind, town, type, description, "before" photo
@@ -356,14 +371,14 @@ ALL = [  # photo, name, kind, town, type, description, "before" photo
   ('garage.jpg', 'Two-Car Garage Addition', 'Addition', 'Troy', 'res', 'A two-car garage with a finished loft above.', None),
   ('media.jpg', 'Living Room Media Wall', 'Remodel', 'Dearborn', 'res', 'A built-in media wall with fireplace and shelving.', None),
   ('yard.jpg', 'Front Yard and Porch', 'Outdoor space', 'Northville', 'res', 'A new porch, path, lighting and planting.', None)]
-FEAT = [ALL[i] for i in (1, 0, 5, 6, 2, 4)]   # the deck opens on a home, then alternates homes and commercial
+FEAT = [ALL[i] for i in (6, 4, 7, 5, 8, 9)]   # the six jobs that are not in the before-and-after slider, homes and commercial in turn
 def post(ph, name, kind, where, t, _d, bf):
     b = f'<img class="bf" src="assets/img/{bf}" alt="{name} before the work" loading="lazy"><span class="w-tag b">Before</span>' if bf else ''
     return f'    <article class="w-post rv{" has-bf" if bf else ""}" data-t="{t}"><div class="w-post-md"><img src="assets/img/{ph}" alt="{name}" loading="lazy">{b}<span class="w-tag">{"Residential" if t == "res" else "Commercial"}</span></div><h3>{name}</h3><p>{kind} · {where}</p></article>'
 FILTER = '<div class="w-filter rv" id="wFilter" role="group" aria-label="Filter projects"><button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="res" aria-pressed="false">Residential</button><button type="button" data-f="com" aria-pressed="false">Commercial</button></div>'
 pages['projects'] = page('projects', 'Projects', 'Recent residential and commercial projects by Edge Contracting across Metro Detroit, with before and after photos.', f'''
 {hero('projects', 'Projects', 'Projects', ['Recent work across', 'Metro Detroit.'], 'New homes, remodels and commercial spaces. Where we have them, hover or hold a project to see it before we started.',
-      'hero-last.jpg', 'A finished hillside home with a pool at dusk')}
+      'stock/proj-hero.jpg', 'A white two-storey house with a pool and lawn')}
 <section class="w-sec wide" id="finest" data-nav="Finest Work">
   {head_('Featured', 'Our finest work.', 'Six recent homes and commercial spaces. Use the arrows, or swipe.')}
   {deck([(n, d, f'{k} &nbsp;·&nbsp; {w}', ph, n) for ph, n, k, w, _t, d, _b in FEAT], 'project')}
@@ -375,22 +390,22 @@ pages['projects'] = page('projects', 'Projects', 'Recent residential and commerc
 {chr(10).join(post(*p) for p in ALL)}
   </div>
 </section>
-{reviews('What our clients say.').replace('class="w-sec wide"', 'class="w-sec wide flush"')}
-''', 'hero-last.jpg', 'yard.jpg')
+{reviews('stock/proj-reviews.jpg', 'What our clients say.').replace('class="w-sec wide"', 'class="w-sec wide flush"')}
+''', 'stock/proj-hero.jpg', 'stock/proj-cta.jpg')
 
 # ---------------- Process ----------------
-STEPS = [('Walk and plan', 'We start in your space. We measure, listen, and come back with a written scope and a fixed price, usually within a week.', 'Week 1', 'proc-1.jpg', 'The kitchen as we found it, before any work'),
-         ('Strip and frame', 'Out with what’s failing, back to the structure. We fix anything hidden behind the walls and show you before we close it up.', 'Weeks 2 to 3', 'proc-2.jpg', 'The same kitchen during strip-out'),
-         ('Build', 'One crew, one project lead, and an update from them at the end of every working day, with photos.', 'Weeks 3 to 5', 'proc-3.jpg', 'The same kitchen during the build'),
-         ('Finish and hand over', 'We walk it with you, fix every item on the punch list, and leave the place cleaner than we found it.', 'Week 6', 'proc-4.jpg', 'A finished kitchen on handover day')]
+STEPS = [('Walk and plan', 'We start in your space. We measure, listen, and come back with a written scope and a fixed price, usually within a week.', 'Week 1', 'stock/proc-step-1.jpg', 'Floor plans laid out on a desk'),
+         ('Strip and frame', 'Out with what’s failing, back to the structure. We fix anything hidden behind the walls and show you before we close it up.', 'Weeks 2 to 3', 'stock/proc-step-2.jpg', 'A room stripped back to bare walls, with a ladder'),
+         ('Build', 'One crew, one project lead, and an update from them at the end of every working day, with photos.', 'Weeks 3 to 5', 'stock/proc-step-3.jpg', 'A carpenter clamping a length of timber'),
+         ('Finish and hand over', 'We walk it with you, fix every item on the punch list, and leave the place cleaner than we found it.', 'Week 6', 'stock/proc-step-4.jpg', 'A bright finished kitchen')]
 pages['process'] = page('process', 'Process', 'How an Edge Contracting project runs: walkthrough and price, strip and frame, build, then finish and hand over.', f'''
 {hero('process', 'Process', 'How a project runs', ['Four steps, from', 'first walkthrough', 'to handover.'], 'The same four steps on every job, whether it’s one bathroom or a new storefront.',
-      'proc-4.jpg', 'A finished kitchen')}
+      'stock/proc-hero.jpg', 'Hands marking up building plans with a ruler')}
 <section class="w-sec wide" id="steps" data-nav="Four Steps">
   {head_('The four steps', 'What happens, and when.', 'Timings are for a typical kitchen. You get your own schedule, week by week, before we start.')}
   {deck(STEPS, 'step')}
 </section>
-{floats('While we’re on site', 'What you can count on.', 'home-interior.jpg', [
+{floats('While we’re on site', 'What you can count on.', 'stock/proc-float.jpg', [
   ('camera', 'An update every day', 'A short message with photos from your project lead at the end of each working day.'),
   ('doc', 'Permits handled', 'We pull the permits, book the inspections and meet the inspector on site.'),
   ('broom', 'A clean site', 'Floors protected, dust walls up and everything swept before we leave each day.'),
@@ -399,7 +414,7 @@ pages['process'] = page('process', 'Process', 'How an Edge Contracting project r
   ('shield', 'Guaranteed in writing', 'We come back if anything we built isn’t right.')], 'On Site', 'promise')}
 <section class="w-sec wide" id="who" data-nav="Where It Starts">
   <div class="w-split">
-    <div class="w-ph rv">{img('film-first.jpg', 'A wall marked out with blue tape before work starts')}</div>
+    <div class="w-ph rv">{img('stock/proc-split.jpg', 'Floor plans spread out on a table')}</div>
     <div class="w-card rv">
       <p class="label">Step one</p><h2>It starts with a free walkthrough.</h2>
       <p>Usually booked within a week, with no obligation to go ahead.</p>
@@ -416,18 +431,18 @@ pages['process'] = page('process', 'Process', 'How an Edge Contracting project r
   ('Do you take a deposit?', 'A deposit secures your start date, then payments follow the four steps, so you only pay for work that’s done.'),
   ('What if something unexpected comes up?', 'We stop, show you, and price it in writing. Nothing extra goes ahead without your sign-off.'),
   ('Is the work guaranteed?', 'Yes. Our workmanship is guaranteed in writing, and we come back if anything we built isn’t right.')]).replace('class="w-sec"', 'class="w-sec flush"')}
-''', 'proc-4.jpg', 'kitchen-after.jpg')
+''', 'stock/proc-hero.jpg', 'stock/proc-cta.jpg')
 
 # ---------------- Contact ----------------
 home_contact = re.search(r'<section class="contact" id="contact".*?</section>', home, re.S).group(0)
 home_area = re.search(r'<div class="area-in">.*?</svg>\n    </div>\n  </div>', home, re.S).group(0)
 form = re.search(r'<form class="form rv" id="quote".*?</form>', home_contact, re.S).group(0)
 form = form.replace('novalidate>', 'novalidate>\n    <p>Tell us a little about the job. A project lead replies within one working day.</p>', 1)
-RUN = ['kitchen-after.jpg', 'pool.jpg', 'living.jpg', 'corner-day.jpg', 'bath.jpg', 'garage.jpg', 'media.jpg', 'mill.jpg']
+RUN = [f'stock/contact-run-{i}.jpg' for i in range(1, 9)]
 run = ''.join(f'<div class="w-ph">{img(p)}</div>' for p in RUN)
 pages['contact'] = page('contact', 'Contact', 'Request a quote from Edge Contracting, check your ZIP code is in our 50-mile service area, or call (313) 555-0100.', f'''
 {hero('contact', 'Contact', 'Contact', ['Tell us what', 'you’re building.'], 'Send the form, call, or check your ZIP code first. A project lead gets back to you within one working day.',
-      'yard.jpg', 'A finished home and front yard', short=True, quote='#quote')}
+      'stock/contact-hero.jpg', 'A hand holding the keys to a finished home', short=True, quote='#quote')}
 <section class="w-sec" id="contact" data-nav="Quote Form">
   <div class="w-contact">
     <div>
@@ -448,7 +463,7 @@ pages['contact'] = page('contact', 'Contact', 'Request a quote from Edge Contrac
   </div>
 </section>
 <div class="w-run" aria-hidden="true"><div class="w-run-in">{run}{run}</div></div>
-''', 'yard.jpg')
+''', 'stock/contact-hero.jpg')
 
 for slug, html in pages.items():
     assert 'index.html' in html and html.count('id="ba"') <= 1 and html.count('<h1') == 1, slug

@@ -21,7 +21,7 @@
 .w-hero-md{position:absolute;inset:0}
 .w-hero-md img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.1s var(--ease)}
 .is-in .w-hero-md img{transform:scale(1)}
-.w-hero-md::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,16,.56) 0%,rgba(12,14,16,0) 28%,rgba(12,14,16,.1) 46%,rgba(12,14,16,.8) 100%)}
+.w-hero-md::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,16,.42),rgba(12,14,16,0) 62%),linear-gradient(180deg,rgba(12,14,16,.56) 0%,rgba(12,14,16,.1) 28%,rgba(12,14,16,.24) 46%,rgba(12,14,16,.84) 100%)}
 .w-hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px clamp(24px,4vw,70px);align-items:end}
 .w-hero .label{grid-column:1/-1;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .9s var(--out) .45s,transform .9s var(--out) .45s}
 .w-hero h1{font-size:clamp(40px,5.6vw,90px);line-height:.97;letter-spacing:-.055em;text-wrap:wrap}
@@ -107,6 +107,8 @@
 .w-tile b{top:clamp(16px,2vw,28px);font-weight:400;font-size:clamp(18px,1.75vw,27px);letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
 .w-tile span{bottom:clamp(16px,2vw,26px);max-width:38ch;font-size:15.5px;line-height:1.35}
 @media (hover:hover){.w-tile:hover img{transform:scale(1.05)}}
+.w-tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-tiles.t3 .w-tile{aspect-ratio:4/5}
 
 /* ---------- Services: wide cards (photo or film, then a charcoal panel) that stack as you scroll ---------- */
 .w-stack{display:grid;gap:var(--gap)}
@@ -158,6 +160,7 @@
 .w-sl-md{position:relative;min-height:clamp(300px,41vw,640px);border-radius:var(--rad);overflow:hidden;background:var(--sand)}
 .dk-m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 1.5s var(--out)}
 .dk-m.on{opacity:1;transform:none}
+.w-sl-md>.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .w-arrows{position:absolute;right:clamp(14px,1.7vw,26px);bottom:clamp(14px,1.7vw,26px);z-index:2;display:flex;gap:8px}
 .w-arrows button{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--ink);transition:background .25s,transform .15s}
 .w-arrows button:hover{background:var(--green)}.w-arrows button:active{transform:scale(.93)}
@@ -301,8 +304,8 @@
   .w-hero.short{min-height:500px}
   .w-hero h1{font-size:clamp(34px,10vw,52px)}
   .w-strip b{font-size:34px}.w-strip .ico{width:22px;height:22px}
-  .w-tiles,.w-posts,.w-cells{grid-template-columns:minmax(0,1fr)}
-  .w-tile{aspect-ratio:4/3.4}
+  .w-tiles,.w-tiles.t3,.w-posts,.w-cells{grid-template-columns:minmax(0,1fr)}
+  .w-tile,.w-tiles.t3 .w-tile{aspect-ratio:4/3.4}
   .w-nums div{padding:28px 8px}
   .w-say{grid-template-columns:minmax(0,1fr)}.w-say .w-ph{display:none}
   .w-svc ul{grid-template-columns:1fr}
