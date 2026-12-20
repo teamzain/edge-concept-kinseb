@@ -75,55 +75,6 @@ p{text-wrap:pretty}
 .ld-mid{transition:transform 1s var(--ease),opacity .6s}
 .ld-out .ld-mid{transform:translateY(-60px);opacity:0}
 
-/* Floating nav and menu. The menu follows the HB Body one: three column panels sweep in from the right, one after another,
-   a hairline draws across, then the links rise into place. Closing runs it back: the links drop, then the panels fold away. */
-.pill{position:fixed;left:50%;bottom:22px;z-index:120;display:flex;align-items:center;gap:16px;height:54px;padding:0 6px 0 18px;border-radius:12px;background:rgba(18,20,22,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);color:#ecedef;transform:translate(-50%,90px);transition:transform .9s var(--out) .2s}
-.is-in .pill{transform:translate(-50%,0)}
-.pill-logo{flex:none;width:84px}.pill-logo svg{width:100%;height:auto}
-.pill-now{min-width:150px;text-align:center;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.pill-btn{width:42px;height:42px;border-radius:var(--r1);display:grid;place-content:center;gap:5px;transition:background .25s}
-.pill-btn:hover{background:rgba(255,255,255,.12)}
-.pill-btn i{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;transform-origin:100% 50%;transition:transform 1s cubic-bezier(.19,1,.22,1)}
-.menu-open .pill-btn i:nth-child(1),.menu-open .pill-btn i:nth-child(3){transform:scaleX(0)}
-.menu{position:fixed;inset:0;z-index:110;color:#ecedef;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s 1.7s}
-.menu-open .menu{visibility:visible;pointer-events:auto;transition:visibility 0s}
-.menu-bk{position:absolute;inset:0;display:grid;grid-template-columns:1.6fr 1fr 1fr}
-.menu-bk span{background:var(--ink);width:calc(100% + 1px);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease) calc(.3s + var(--c)*.22s)}
-.menu-bk span:nth-child(1){--c:2}.menu-bk span:nth-child(2){--c:1}.menu-bk span:nth-child(3){--c:0}
-.menu-open .menu-bk span{transform:none;transform-origin:100% 50%;transition:transform 1.15s var(--ease) calc(var(--c)*.23s)}
-.menu-in{position:relative;height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-bottom:96px}
-.menu-top{display:flex;align-items:center;justify-content:space-between;height:clamp(62px,9vh,90px);padding:0 var(--pad);opacity:0;transition:opacity .3s}
-.menu-open .menu-top{opacity:1;transition:opacity .8s 1.05s}
-.menu-brand{flex:none;width:clamp(104px,9vw,148px)}.menu-brand svg{display:block;width:100%;height:auto}
-.menu-where{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-d2)}
-.menu-hr{display:block;height:1px;background:var(--ld);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--ease)}
-.menu-open .menu-hr{transform:none;transform-origin:100% 50%;transition:transform 1.2s var(--ease) .45s}
-.menu-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;min-height:0}
-.menu-col{position:relative;min-width:0;padding:clamp(20px,4.2vh,46px) var(--pad) 0;--d:1.05s}
-.menu-col:nth-child(2){--d:.9s}.menu-col:nth-child(3){--d:.75s}
-.menu-col+.menu-col::before{content:"";position:absolute;left:0;top:0;bottom:-96px;width:1px;background:var(--ld);transform:scaleY(0);transform-origin:50% 0;transition:transform .4s var(--ease)}
-.menu-open .menu-col+.menu-col::before{transform:none;transition:transform 1s var(--out) calc(var(--d) - .1s)}
-.menu-list li,.menu-sub li,.menu .em{overflow:hidden}
-.menu-list a,.menu-sub a,.menu .em>*{transform:translateY(108%);transition:transform .4s var(--ease),color .25s,padding .4s var(--out)}
-.menu-open .menu-list a,.menu-open .menu-sub a,.menu-open .em>*{transform:none;transition:transform .95s var(--out) calc(var(--d) + var(--k,0)*.045s),color .25s,padding .4s var(--out)}
-.menu-list a{display:flex;align-items:baseline;gap:22px;font-size:clamp(30px,5.6vh,68px);letter-spacing:-.032em;line-height:1.16;color:rgba(236,237,239,.5)}
-.menu-list a::after{content:"";flex:none;align-self:center;margin-left:auto;width:.3em;height:.3em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateX(-8px) rotate(45deg);transition:transform .4s var(--out)}
-.menu-list a:hover{color:var(--green);padding-left:14px}.menu-list a:hover::after{transform:translateX(0) rotate(45deg)}
-.menu-list li:nth-child(2) a{--k:1}.menu-list li:nth-child(3) a{--k:2}.menu-list li:nth-child(4) a{--k:3}.menu-list li:nth-child(5) a{--k:4}.menu-list li:nth-child(6) a{--k:5}.menu-list li:nth-child(7) a{--k:6}.menu-list li:nth-child(8) a{--k:7}.menu-list li:nth-child(9) a{--k:8}
-.menu-list small{font:500 12px/1 var(--mono);letter-spacing:.14em;color:rgba(236,237,239,.6);font-variant-numeric:tabular-nums}
-.menu-h{display:block;font-size:clamp(26px,2.9vw,46px);letter-spacing:-.03em;line-height:1.12;transition:color .25s}
-.menu-h:hover,.menu-sub a:hover{color:var(--green)}
-.menu-grp+.menu-grp{margin-top:clamp(26px,5.4vh,60px)}.menu-grp+.menu-grp .em>*{--k:5}
-.menu-sub{display:grid;gap:9px;margin-top:16px}
-.menu-sub a{display:block;font-size:clamp(15px,1.15vw,18px);line-height:1.3;color:var(--on-d)}
-.menu-sub li:nth-child(1) a{--k:1}.menu-sub li:nth-child(2) a{--k:2}.menu-sub li:nth-child(3) a{--k:3}.menu-sub li:nth-child(4) a{--k:4}
-.menu-grp+.menu-grp .menu-sub li:nth-child(1) a{--k:6}.menu-grp+.menu-grp .menu-sub li:nth-child(2) a{--k:7}.menu-grp+.menu-grp .menu-sub li:nth-child(3) a{--k:8}.menu-grp+.menu-grp .menu-sub li:nth-child(4) a{--k:9}
-.menu-side{display:grid;gap:18px;justify-items:start;align-content:start}
-.menu-side .em:nth-child(2)>*{--k:2}
-.menu-side p,.menu-side .btn{opacity:0;transform:translateY(16px);transition:opacity .3s,transform .4s var(--ease),background .25s}
-.menu-open .menu-side p,.menu-open .menu-side .btn{opacity:1;transform:none;transition:opacity .8s calc(var(--d) + .25s),transform .9s var(--out) calc(var(--d) + .25s),background .25s}
-.menu-side p{color:var(--on-d)}
-.menu-tel{display:block;white-space:nowrap;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
 /* 1. Hero: one centred line of copy over the film, detail one scroll lower */
 .hero{height:158vh;background:var(--char);position:relative;color:#fff}
@@ -366,7 +317,7 @@ p{text-wrap:pretty}
 .foot-base{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(24px,3vw,44px);padding-top:20px;border-top:1px solid var(--ld);font-size:14px;color:var(--on-d2)}
 
 /* single-column grids must not grow past their container */
-.sec-head,.com-l,.area-l,.contact-l,.menu-side,.about-in{grid-template-columns:minmax(0,1fr)}
+.sec-head,.com-l,.area-l,.contact-l,.about-in{grid-template-columns:minmax(0,1fr)}
 
 /* Tablet (and phones held sideways): the desktop composition, resized for the width. Everything pinned to the pointer is gone. */
 @media (min-width:601px) and (max-width:1100px){
@@ -374,7 +325,6 @@ p{text-wrap:pretty}
   .label{font-size:13px}
   h2{font-size:clamp(42px,6.2vw,66px)}
   .sec-lead{font-size:19px}
-  .pill{height:60px;padding:0 8px 0 20px}.pill-btn{width:46px;height:46px}
   .hero{height:150vh}
   .top-logo svg{width:148px}
   .hero h1{top:60vh;font-size:clamp(38px,6vw,64px)}
@@ -417,27 +367,15 @@ p{text-wrap:pretty}
   .reach div{grid-template-columns:62px minmax(0,1fr)}.reach dd{font-size:18px}
   .foot-top{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}.foot-brand{grid-column:1/-1}
   .foot-brand svg{width:200px}.foot-col a{padding:3px 0}.foot-word{margin-top:64px}
-  /* menu: the links across the left, services and contact in a narrower right column */
-  .menu-cols{grid-template-columns:1.15fr 1fr;align-content:start}
-  .menu-bk{grid-template-columns:1fr 1fr 1fr}
-  .menu-in{overflow-y:auto}
-  .menu-col:nth-child(1){grid-row:1/3}
-  .menu-col:nth-child(3)::before{display:none}
-  .menu-list a{font-size:clamp(28px,4.6vh,54px);line-height:1.24}
-  .menu-h{font-size:30px}.menu-sub a{font-size:17px;padding:2px 0}.menu-side p br{display:none}
 }
 /* Both: the bar stays readable over the open menu, and no seam shows between the two light sections */
 @media (max-width:1100px){
-  .menu-open .pill{background:#1b1d20}
-  .pill-now{white-space:nowrap}
   .aff{margin-top:-1px}
 }
 /* Short wide screens: phones held sideways */
 @media (min-width:601px) and (max-width:1100px) and (max-height:480px){
   .hero{height:190vh}.hero h1{top:48vh;font-size:clamp(30px,5vw,44px)}.hero-info{top:122vh}
-  .pill{height:50px;bottom:12px}.pill-btn{width:38px;height:38px}
   .card{position:relative;top:0}
-  .menu-list a{font-size:24px}.menu-in{display:block;padding-bottom:76px}
 }
 /* Large tablets held sideways (iPad, iPad Pro): desktop layout, with sections that fit a 4:3 screen */
 @media (min-width:1101px) and (hover:none) and (pointer:coarse){
@@ -451,18 +389,6 @@ p{text-wrap:pretty}
 /* Phone */
 @media (max-width:600px){
   body{font-size:16px}
-  .pill-now{min-width:118px;font-size:11px;letter-spacing:.08em}
-  .menu-where{font-size:11px;letter-spacing:.08em;white-space:nowrap}
-  .menu-bk{grid-template-columns:1fr 1fr 1fr}
-  .menu-in{display:block;overflow-y:auto;padding-bottom:104px}.menu-top{height:60px}
-  .menu-cols{grid-template-columns:minmax(0,1fr)}
-  .menu-col{padding:20px var(--pad) 0;--d:1s}.menu-col:nth-child(2){--d:1.1s}.menu-col:nth-child(3){--d:1.2s}
-  .menu-col+.menu-col{margin-top:16px}
-  .menu-col+.menu-col::before{left:var(--pad);right:var(--pad);bottom:auto;width:auto;height:1px;transform:scaleX(0);transform-origin:0 50%}
-  .menu-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.menu-grp+.menu-grp{margin-top:0}
-  .menu-h{font-size:24px}.menu-sub{gap:7px;margin-top:12px}.menu-sub a{font-size:14px}
-  .menu-list a{font-size:clamp(22px,3.3vh,38px);gap:16px}.menu-side p{display:none}
-  .menu-side{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px}.menu-side .em{grid-column:1}.menu-side .btn{grid-column:2;grid-row:1/3;align-self:end}
   .hero{height:150vh}
   .top{grid-template-columns:auto 1fr}.top>span{display:none}
   .hero h1{top:56vh;font-size:clamp(30px,8.4vw,54px)}.hero h1 .ln{white-space:normal}
@@ -501,19 +427,12 @@ p{text-wrap:pretty}
   .film-side p:not(.film-k){white-space:nowrap}
   .reach div{grid-template-columns:64px minmax(0,1fr)}.reach dd{font-size:17px;overflow-wrap:anywhere}
 }
-/* Small or short phones: the menu links go in two columns so Contact and Get a Quote clear the bar */
-@media (max-width:600px) and (max-height:740px){
-  .menu-top{height:52px}.menu-col{padding-top:14px}.menu-col+.menu-col{margin-top:12px}
-  .menu-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:18px}
-  .menu-list a{font-size:clamp(17px,5.4vw,21px);gap:10px;line-height:1.5;white-space:nowrap}.menu-tel{font-size:clamp(19px,5.7vw,24px)}.menu-list small{font-size:11px;letter-spacing:.06em}.menu-list a::after{display:none}
-  .menu-h{font-size:21px}.menu-sub{gap:5px;margin-top:9px}.menu-sub a{font-size:13.5px}
-}
 @media (hover:none){.film-toggle{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .roll>span,.ic path,.ic rect{transition:none}
   .aff-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:24px}
-  .rv,.ln>span,.hero-media,.hero-media video,.loader,.pane,.pane-md,.wc,.step,.menu,.menu-list a,.menu-sub a,.menu .em>*,.menu-side p,.menu-side .btn,.menu-bk span,.menu-hr,.menu-top,.menu-col::before,.pill-btn i{transition-duration:.01s!important;transition-delay:0s!important}
+  .rv,.ln>span,.hero-media,.hero-media video,.loader,.pane,.pane-md,.wc,.step,.nav-bar,.nav-bar>*,.nav-t,.nav-panel,.nav-dim,.np-in *{transition-duration:.01s!important;transition-delay:0s!important}
   .ld-logo *{animation-duration:.01s!important;animation-delay:0s!important}
   .map .sweep,.map .hq .pulse,.card-md,.pane-md,.wc figure,.film-frame{animation:none}
   .pp{transition:none}

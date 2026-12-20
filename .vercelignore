@@ -1,3 +1,4 @@
 server.mjs
 assets/video/process.mp4
 .env.local
+build.py
