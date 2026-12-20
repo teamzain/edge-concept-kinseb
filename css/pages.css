@@ -50,6 +50,23 @@
 .nav-dim{position:fixed;inset:0;z-index:128;background:rgba(8,9,10,.52);opacity:0;visibility:hidden;transition:opacity .6s .2s,visibility 0s .8s}
 .menu-open .nav-dim{opacity:1;visibility:visible;transition:opacity .6s}
 
+/* ---------- Service area: on a computer the map never grows taller than the screen, so a jump to it can show all of it ---------- */
+@media (min-width:1101px){.map{max-width:min(640px,calc(100vh - 190px));max-width:min(640px,calc(100svh - 190px))}}
+
+/* ---------- Quote form: the "What do you need?" list, drawn in the site's own style when there is a mouse (site.js) ---------- */
+.dd-native{display:none}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border-radius:var(--r1);border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05);color:#fff;font:400 17px/1.4 var(--sans);text-align:left;transition:border-color .2s,background .2s}
+.dd-btn i{flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .4s var(--out),margin .4s var(--out)}
+.dd.open .dd-btn i{margin-top:5px;transform:rotate(225deg)}
+.dd-btn:focus-visible,.dd.open .dd-btn{outline:none;border-color:var(--green);background:rgba(98,211,61,.07)}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;padding:6px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.14);background:var(--char2);box-shadow:0 20px 44px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .35s var(--out),visibility 0s .2s}
+.dd.open .dd-list{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .35s var(--out),visibility 0s}
+.dd-list li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r1);font-size:16px;line-height:1.3;color:var(--on-d);cursor:pointer;transition:background .15s,color .15s}
+.dd-list li.on{background:rgba(255,255,255,.08);color:#fff}
+.dd-list li[aria-selected=true]{color:#fff}
+.dd-list li[aria-selected=true]::after{content:'';flex:none;width:8px;height:8px;margin-left:auto;border-radius:2px;background:var(--green)}
+
 /* ---------- Page to page: no cover. Coming home from another page, the logo loader is skipped ---------- */
 .no-ld .loader{display:none}
 

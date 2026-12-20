@@ -37,7 +37,9 @@
   })();
   function enter() { body.classList.add('ld-out'); open(420); }
   function open(wait) {
-    setTimeout(() => { body.classList.remove('is-loading'); body.classList.add('is-in'); playHero(); if (location.hash) { const t = $(location.hash); if (t) t.scrollIntoView(); } }, wait);
+    setTimeout(() => { body.classList.remove('is-loading'); body.classList.add('is-in'); playHero();
+      // arriving on a link to a section (the menu's "Service area"): land on it, and once more when the page has settled
+      const h = location.hash; if (h) { window.EDGE.goTo(h); setTimeout(() => window.EDGE.goTo(h), 600); } }, wait);
     setTimeout(() => { const l = $('#loader'); if (l) l.remove(); body.classList.add('is-live'); lazyMedia(); }, wait + 1880);
   }
   /* ---------- Hero video: the house builds once, then holds on the finished frame ---------- */

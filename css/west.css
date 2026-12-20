@@ -239,6 +239,12 @@
 .wx .fld select{background-image:linear-gradient(45deg,transparent 50%,#121416 50%),linear-gradient(135deg,#121416 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 4px) 55%}
 .wx .fld input:focus,.wx .fld select:focus,.wx .fld textarea:focus{border-color:var(--deep);background-color:transparent}
 .wx .fld .bad{border-color:#b4532a}
+.wx .dd-btn{padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
+.wx .dd-btn:focus-visible,.wx .dd.open .dd-btn{border-color:var(--deep);background:transparent}
+.wx .dd-list{padding:8px;border-radius:12px;border-color:var(--line);background:#fff;box-shadow:0 20px 44px rgba(18,20,22,.16)}
+.wx .dd-list li{border-radius:8px;color:var(--txt)}
+.wx .dd-list li.on{background:var(--cream);color:var(--ink)}
+.wx .dd-list li[aria-selected=true]{color:var(--ink)}
 .wx .form-foot{display:grid;gap:14px}
 .wx .form-foot .btn{width:100%}
 .wx .form-out{color:var(--txt)}

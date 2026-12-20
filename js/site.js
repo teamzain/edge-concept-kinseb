@@ -54,11 +54,28 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('menu-open')) { setMenu(false); tog.focus(); } });
   EDGE.setMenu = setMenu;
 
+  /* ---------- Jumping to a section by its link ----------
+     "Service area" must show its heading and the whole map, not the row of town names above them. So for #area the view lands
+     on the section's own content (.area-in), centred in the space above the navigation bar when it fits, and at the top when it doesn't. */
+  const goTo = EDGE.goTo = (hash, smooth) => {
+    let t = null; try { t = hash && $(hash); } catch (x) {}
+    if (!t) return false;
+    let top = scrollY + t.getBoundingClientRect().top;
+    const inner = hash === '#area' && $('.area-in', t);
+    if (inner) { const r = inner.getBoundingClientRect(), pad = parseFloat(getComputedStyle(inner).paddingTop) || 0, room = innerHeight - 96;   // 96: the bar at the bottom
+      top = scrollY + r.top + pad - Math.max(20, (room - (r.height - pad)) / 2); }
+    scrollTo({ top: Math.max(0, top), behavior: smooth && !RM ? 'smooth' : 'instant' });
+    return true;
+  };
+  const flat = p => p.replace(/(index)?\.html$/, '');   // "/index.html" and "/" are the same page, with or without clean addresses
+
   /* ---------- Page to page: no cover and no loader, the next page simply opens ----------
      Moving within the site is remembered for this visit, so the home page skips its logo loader after the first time. */
   const local = a => a && a.href && a.origin === location.origin && !a.target && !a.hasAttribute('download') && /\.html$|\/$/.test(a.pathname);
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!local(a) || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (a.hash === '#area' && flat(a.pathname) === flat(location.pathname) && goTo('#area', true)) {   // already on that page: glide to it
+      e.preventDefault(); if (body.classList.contains('menu-open')) setMenu(false); history.replaceState(null, '', '#area'); return; }
     if (a.pathname === location.pathname && !a.hash) { e.preventDefault(); if (body.classList.contains('menu-open')) setMenu(false); scrollTo({ top: 0, behavior: 'smooth' }); return; }
     try { sessionStorage.setItem('edge-nav', '1'); } catch (x) {}
   });
@@ -355,9 +372,34 @@
       Commercial: ['Ground-Up Commercial Build', 'Tenant Build-Out or Fit-Up', 'Commercial Renovation or Retrofit', 'Facilities Maintenance and Repairs']
     };
     const q = new URLSearchParams(location.search), type0 = SVC[q.get('type')] ? q.get('type') : 'Residential';
-    const svc = $('#svc'), fillSvc = (t, i = 0) => { svc.innerHTML = SVC[t].map(s => `<option>${s}</option>`).join(''); svc.selectedIndex = clamp(i, 0, 3); };
+    let paint = () => {};   // redraws the styled list below, when there is one
+    const svc = $('#svc'), fillSvc = (t, i = 0) => { svc.innerHTML = SVC[t].map(s => `<option>${s}</option>`).join(''); svc.selectedIndex = clamp(i, 0, 3); paint(); };
     $$('#quote [name=type]').forEach(r => { r.checked = r.value === type0; r.addEventListener('change', () => fillSvc(r.value)); });
     fillSvc(type0, +q.get('svc') || 0);
+    /* The "What do you need?" list. With a mouse, the system's own drop-down (a plain white box with a blue bar) is replaced by one
+       drawn in the site's style. The real <select> stays in the form and keeps the value; phones and tablets keep their own picker.
+       Keys: up and down move, Enter or Space choose, Escape closes. */
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const dd = document.createElement('div'), lab = $('span', svc.closest('.fld')); dd.className = 'dd'; if (lab) lab.id = 'svcLabel';
+      dd.innerHTML = '<button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="svcLabel svcValue"><span id="svcValue"></span><i></i></button><ul class="dd-list" role="listbox" aria-labelledby="svcLabel"></ul>';
+      svc.classList.add('dd-native'); svc.after(dd);
+      const btn = $('.dd-btn', dd), list = $('.dd-list', dd); let at = 0;
+      const mark = () => $$('li', list).forEach((li, i) => li.classList.toggle('on', i === at));
+      const open = on => { dd.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); if (on) { at = svc.selectedIndex; mark(); } };
+      const pick = i => { svc.selectedIndex = i; svc.dispatchEvent(new Event('change', { bubbles: true })); paint(); open(false); btn.focus(); };
+      paint = () => { $('#svcValue').textContent = svc.options[svc.selectedIndex] ? svc.options[svc.selectedIndex].text : '';
+        list.innerHTML = [...svc.options].map((o, i) => `<li role="option" aria-selected="${i === svc.selectedIndex}" data-i="${i}">${o.text}</li>`).join(''); };
+      btn.addEventListener('click', () => open(!dd.classList.contains('open')));
+      list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+      list.addEventListener('pointermove', e => { const li = e.target.closest('li'); if (li && +li.dataset.i !== at) { at = +li.dataset.i; mark(); } });
+      btn.addEventListener('keydown', e => { const n = svc.options.length, isOpen = dd.classList.contains('open');
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!isOpen) return open(true); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; mark(); }
+        else if ((e.key === 'Enter' || e.key === ' ') && isOpen) { e.preventDefault(); pick(at); }
+        else if (e.key === 'Escape' && isOpen) { e.stopPropagation(); open(false); }
+        else if (e.key === 'Tab') open(false); });
+      document.addEventListener('pointerdown', e => { if (!dd.contains(e.target)) open(false); });
+      paint();
+    }
     try { const r = sessionStorage.getItem('edge-reach'); if (r) { $('#quote [name=reach]').value = r; sessionStorage.removeItem('edge-reach'); } } catch (x) {}
     const formOut = $('#formOut'), sendBtn = $('#quote button[type=submit]'); formOut.dataset.base = 'form-out';
     $('#quote').addEventListener('submit', e => {
@@ -402,6 +444,7 @@
   /* ---------- Inner pages: no loader; the picture opens and the title rises ---------- */
   if (PAGE !== 'home') {
     EDGE.lazyMedia();
+    if (location.hash === '#area') addEventListener('load', () => goTo('#area'));
     const go = () => { body.classList.add('is-in'); setTimeout(() => body.classList.add('is-live'), 1600); };
     (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 250))]) : Promise.resolve()).then(() => requestAnimationFrame(go));
   }
