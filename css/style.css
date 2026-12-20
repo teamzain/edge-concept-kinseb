@@ -32,21 +32,28 @@ p{text-wrap:pretty}
 .label::before{content:'';width:22px;height:6px;border-radius:3px;background:var(--green);flex:none}
 .ar{display:inline-block;width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .35s var(--out)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 22px 0 24px;border-radius:var(--r1);font:500 16px/1 var(--sans);white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .15s}
-.btn:hover .ar{transform:translateX(4px)}
+/* Hover motion only where there is a mouse (the three hover:hover blocks below). On a phone the first tap counts as "hover":
+   if that slides hidden text into view (the rolling label), iPhones stop there and wait for a second tap to follow the link. */
+@media (hover:hover){.btn:hover .ar{transform:translateX(4px)}}
 /* icon: corner arrow at rest, diamond on hover (line retracts, the two-sided head draws its other two sides) */
 .ic{width:17px;height:13.400px;flex:none;overflow:visible;position:relative;top:-1px}
 .btn .ic,.who-c div>span .ic{order:-1}
 .ic path,.ic rect{fill:none;stroke:currentColor;stroke-width:1.300;transition:stroke-dasharray .9s var(--out),stroke-dashoffset .9s var(--out)}
 .ic path{stroke-dasharray:18.600 18.600;stroke-dashoffset:0}
 .ic rect{stroke-dasharray:11.120 11.220;stroke-dashoffset:0}
-.btn:hover .ic path,.btn:focus-visible .ic path,.go:hover .ic path,.who-c:hover .ic path{stroke-dashoffset:-18.600}
-.btn:hover .ic rect,.btn:focus-visible .ic rect,.go:hover .ic rect,.who-c:hover .ic rect{stroke-dasharray:22.240 .110;stroke-dashoffset:-11.110}
+.btn:focus-visible .ic path{stroke-dashoffset:-18.600}
+.btn:focus-visible .ic rect{stroke-dasharray:22.240 .110;stroke-dashoffset:-11.110}
+@media (hover:hover){
+  .btn:hover .ic path,.go:hover .ic path,.who-c:hover .ic path{stroke-dashoffset:-18.600}
+  .btn:hover .ic rect,.go:hover .ic rect,.who-c:hover .ic rect{stroke-dasharray:22.240 .110;stroke-dashoffset:-11.110}
+}
 .btn.is-busy .ic{border:2px solid currentColor;border-right-color:transparent;border-radius:50%;width:15px;height:15px;top:0;animation:spin .7s linear infinite}
 .btn.is-busy .ic *{display:none}
 /* hover roll: two stacked copies of the label in a one-line window */
 .roll{display:inline-block;height:1.25em;line-height:1.25;overflow:hidden;vertical-align:top}
 .roll>span{display:block;transition:transform .9s var(--out)}
-.btn:hover .roll>span,.btn:focus-visible .roll>span,.who-c:hover .roll>span{transform:translateY(-100%)}
+.btn:focus-visible .roll>span{transform:translateY(-100%)}
+@media (hover:hover){.btn:hover .roll>span,.who-c:hover .roll>span{transform:translateY(-100%)}}
 .btn:active{transform:scale(.97)}
 .btn-s{height:44px;padding:0 16px 0 18px;font-size:15px}
 .btn-g{background:var(--green);color:#0c1a08}.btn-g:hover{background:var(--lime)}

@@ -351,17 +351,86 @@
       return `<g style="transition-delay:${.3 + i * .07}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/><text x="${(x + (left ? -8 : 8)).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
     }).join('');
   }
+  /* ZIP check: real distance, with the answer in a popup.
+     assets/zip-miles.json holds the straight-line miles from downtown Detroit to the middle of every ZIP area within 100 miles
+     (from the US Census Bureau's ZIP list), and every three-digit ZIP prefix that exists.
+       inside 50 miles, in Michigan -> yes        inside 50 miles, across the state line (Toledo's edge, the Lake Erie islands) -> "call us"
+       past 50 miles -> no, with the distance      a prefix that does not exist -> "we couldn't find it"
+     A ZIP the list doesn't have (a PO-box ZIP) borrows the distance of the nearest ZIP number with the same first three digits.
+     If the table can't be loaded, the old rough rule (ZIPs starting 480 to 483) answers instead. */
   if ($('#zipForm')) {
-    const zipOut = $('#zipOut'), zipBtn = $('#zipForm button'); zipOut.dataset.base = 'zip-out';
-    $('#zipForm').addEventListener('submit', e => {
-      e.preventDefault(); const z = $('#zip').value.trim();
+    const zipIn = $('#zip'), zipOut = $('#zipOut'), zipBtn = $('#zipForm button'); zipOut.dataset.base = 'zip-out';
+    let table = null; const load = () => table || (table = fetch('assets/zip-miles.json').then(r => r.ok ? r.json() : null).catch(() => null));
+    zipIn.addEventListener('focus', load, { once: true });
+    const judge = (z, T) => {   // -> { kind: 'in' | 'edge' | 'out' | 'far' | 'unknown', mi, limit } or, without the table, { kind, rough }
+      if (!T || !T.miles) return { kind: /^48[0-3]/.test(z) ? 'in' : 'out', rough: true };
+      let mi = T.miles[z];
+      if (mi === undefined) {
+        const p = z.slice(0, 3); if (!(T.prefixes.match(/.{3}/g) || []).includes(p)) return { kind: 'unknown' };
+        let best = null; for (const k in T.miles) if (k.slice(0, 3) === p && (best === null || Math.abs(k - z) < Math.abs(best - z))) best = k;
+        if (best === null) return { kind: 'far', limit: T.limit };
+        mi = T.miles[best];
+      }
+      return { kind: mi > T.limit ? 'out' : /^4[89]/.test(z) ? 'in' : 'edge', mi, limit: T.limit };
+    };
+    const CHECK = '<svg viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 7.500"/></svg>', PIN = '<svg viewBox="0 0 24 24"><path d="M12 21.500s-7-6.200-7-11.500a7 7 0 0 1 14 0c0 5.300-7 11.500-7 11.500z"/><circle cx="12" cy="10" r="2.600"/></svg>';
+    const modal = document.createElement('div'); modal.className = 'zm'; modal.hidden = true;
+    modal.innerHTML = `<div class="zm-dim" data-close></div>
+      <div class="zm-card" role="dialog" aria-modal="true" aria-labelledby="zmTitle" aria-describedby="zmText" tabindex="-1">
+        <button class="zm-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 13 13"><path d="M.5 12.5 12.5.5M.5.5l12 12"/></svg></button>
+        <span class="zm-ico" aria-hidden="true"></span>
+        <p class="label">Service area check</p>
+        <h3 id="zmTitle"></h3>
+        <p class="zm-text" id="zmText"></p>
+        <div class="zm-bar" aria-hidden="true"><i></i><b></b><span class="zm-0">Detroit</span><span class="zm-50">50 mi</span></div>
+        <div class="zm-btns"></div>
+      </div>`;
+    body.appendChild(modal);
+    const card = $('.zm-card', modal), bar = $('.zm-bar', modal);
+    const about = mi => mi < 1 ? 'less than a mile' : `about ${Math.round(mi)} ${Math.round(mi) === 1 ? 'mile' : 'miles'}`;
+    const close = again => { if (modal.hidden) return; modal.classList.remove('on'); setTimeout(() => { modal.hidden = true; }, RM ? 0 : 320);
+      zipIn.focus({ preventScroll: true }); if (again) zipIn.select(); };
+    const show = (z, r) => {
+      const L = r.limit || 50, quote = $('#quote') ? '#quote' : 'contact.html#quote';
+      const CALL = '<a class="btn btn-g" href="tel:+13135550100">Call (313) 555-0100</a>', AGAIN = '<button class="btn btn-o" type="button" data-again>Check another ZIP</button>';
+      let title, text, btns;
+      if (r.kind === 'in') { title = `Yes, we cover ${z}.`; btns = `<a class="btn btn-g" href="${quote}">Get a Quote</a><button class="btn btn-o" type="button" data-close>Close</button>`;
+        text = r.rough ? 'It is inside our service area. Walkthroughs are free and usually booked within a week.'
+          : `It is ${about(r.mi)} from downtown Detroit, inside our ${L}-mile service area. Walkthroughs are free and usually booked within a week.`; }
+      else if (r.kind === 'edge') { title = `${z} is close, but across the state line.`; btns = CALL + AGAIN;
+        text = `It is ${about(r.mi)} from downtown Detroit, inside the ${L}-mile circle but outside Michigan. Call us and we’ll tell you whether we can take it on.`; }
+      else if (r.kind === 'unknown') { title = `We couldn’t find ${z}.`; btns = '<button class="btn btn-g" type="button" data-again>Try again</button>';
+        text = 'That doesn’t look like a US ZIP code. Check the number and try again.'; }
+      else { title = `${z} is outside our area.`; btns = CALL + AGAIN; const over = r.mi - L;
+        text = r.rough ? `It looks outside our ${L}-mile radius. Call us and we’ll confirm.`
+          : r.kind === 'far' ? `It is more than 100 miles from downtown Detroit. Our service area is a ${L}-mile radius.`
+          : `It is ${about(r.mi)} from downtown Detroit, ${over < 1.5 ? 'just' : `about ${Math.round(over)} miles`} past our ${L}-mile radius. Call us and we’ll confirm.`; }
+      $('#zmTitle').textContent = title; $('#zmText').textContent = text; $('.zm-btns', modal).innerHTML = btns;
+      $('.zm-ico', modal).innerHTML = r.kind === 'in' ? CHECK : r.kind === 'unknown' ? '<b>?</b>' : PIN;
+      bar.hidden = r.rough || r.kind === 'unknown';   // the line runs from Detroit to 75 miles, so the 50-mile mark sits two thirds along
+      bar.style.setProperty('--at', '0%'); modal.className = 'zm' + (r.kind === 'in' ? '' : ' no');
+      modal.hidden = false; void modal.offsetWidth; modal.classList.add('on');
+      bar.style.setProperty('--at', (r.kind === 'far' ? 100 : clamp((r.mi || 0) / (L * 1.5)) * 100).toFixed(1) + '%');
+      const first = $('.zm-btns .btn', modal); (first || card).focus({ preventScroll: true });
+    };
+    modal.addEventListener('click', e => { const t = e.target.closest('[data-close], [data-again], a'); if (t) close(t.hasAttribute('data-again')); });
+    modal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.stopPropagation(); return close(); }
+      if (e.key !== 'Tab') return;   // keep the Tab key inside the popup while it is open
+      const f = $$('a, button', card), i = f.indexOf(document.activeElement), n = f.length;
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + n) % n].focus();
+    });
+    ['wheel', 'touchmove'].forEach(ev => modal.addEventListener(ev, e => { if (!card.contains(e.target) || card.scrollHeight <= card.clientHeight) e.preventDefault(); }, { passive: false }));   // the page behind stays put
+    $('#zipForm').addEventListener('submit', async e => {
+      e.preventDefault(); const z = zipIn.value.trim();
       if (!/^\d{5}$/.test(z)) return say(zipOut, 'no', 'Enter a 5-digit ZIP code.');
       zipBtn.classList.add('is-busy'); zipOut.className = 'zip-out'; zipOut.textContent = 'Checking…';
-      setTimeout(() => {
-        zipBtn.classList.remove('is-busy');
-        const ok = /^48[0-3]/.test(z);   // concept only: 480 to 483 are the Metro Detroit prefixes
-        say(zipOut, ok ? 'ok' : 'no', ok ? `Yes, ${z} is inside our service area.` : `${z} looks outside our 50-mile radius. Call us and we'll confirm.`);
-      }, RM ? 0 : 550);
+      const [T] = await Promise.all([load(), new Promise(r => setTimeout(r, RM ? 0 : 550))]);
+      zipBtn.classList.remove('is-busy');
+      const r = judge(z, T);
+      say(zipOut, r.kind === 'in' ? 'ok' : 'no', r.kind === 'in' ? `Yes, ${z} is inside our service area.` : r.kind === 'unknown' ? `We couldn’t find ${z}. Check the number.`
+        : r.kind === 'edge' ? `${z} is inside the circle but outside Michigan. Call us.` : `${z} is outside our ${r.limit || 50}-mile radius.`);
+      show(z, r);
     });
   }
 
