@@ -197,7 +197,7 @@
 
 /* ---------- Projects: filter and photo cards with a tag, the name and one line under them ---------- */
 .w-filter{display:inline-flex;gap:6px;padding:6px;border-radius:12px;background:#fff}
-.w-filter button{height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;color:var(--txt);transition:background .25s,color .25s}
+.w-filter button{height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;color:var(--txt);white-space:nowrap;transition:background .25s,color .25s}
 .w-filter button.on{background:var(--ink);color:#fff}
 .w-filter button:not(.on):hover{color:var(--ink)}
 .w-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.2vw,52px) var(--gap)}
@@ -318,8 +318,10 @@
   .w-arrows button{width:48px;height:48px}
   .w-info{grid-template-columns:1fr}
   .w-agent ul{grid-template-columns:1fr}.w-agent li:nth-child(n){padding-left:0;padding-right:0;border-left:0}
-  .w-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.w-filter button{padding:0 6px}
+  .w-filter{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr) minmax(0,1fr);width:100%}.w-filter button{padding:0 6px}
 }
+/* narrow phones: the two long names cannot share a row, so the filter stacks and each name keeps one line */
+@media (max-width:520px){.w-filter{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){
   .w-hero .label,.w-hero-lead,.w-strip,.w-hero-md img,.dk-p,.dk-m{transition-duration:.01s!important;transition-delay:0s!important}
   .w-run-in{animation:none}

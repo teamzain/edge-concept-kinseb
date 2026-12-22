@@ -33,7 +33,7 @@
 .np-k,.np-main li,.np-sub li{overflow:hidden}
 .np-k>span,.np-main a,.np-sub li>*{display:inline-block;transform:translateY(110%);transition:transform .32s var(--ease),color .25s}
 .np-k{margin-bottom:20px;font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-d2)}
-.np-main a{display:flex;align-items:center;gap:.28em;font-size:40px;line-height:1.16;letter-spacing:-.03em;padding-right:4px}
+.np-main a{display:flex;align-items:center;gap:.28em;font-size:min(var(--nf,33px),calc((100vw - 76px)/10.5));line-height:1.2;letter-spacing:-.03em;padding-right:4px;white-space:nowrap}   /* sized so the longest name, with its green dash, stays on one line */
 .np-main a::before{content:'';width:0;height:.13em;border-radius:.07em;background:var(--green);transition:width .45s var(--out)}
 .np-main a[aria-current]::before{width:.5em}
 @media (hover:hover){.np-main a:hover::before{width:.5em}}   /* with a mouse only: on a phone it would make menu links need two taps */
@@ -235,7 +235,7 @@
   .nav-bar{--w:min(330px,calc(100vw - 32px));--h:52px;bottom:16px}
   .nav-logo{width:70px;left:15px}.nav-mid{width:150px;margin-left:-75px}.nav-now{font-size:11px;letter-spacing:.06em}
   .nav-panel{bottom:calc(16px + 52px + 8px);max-height:calc(100svh - 92px)}
-  .np-in{padding:26px 24px 26px}.np-main a{font-size:clamp(30px,8.6vw,36px)}.np-sub{grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:4px;margin-top:22px}
+  .np-in{padding:26px 24px 26px}.np-sub{grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:4px;margin-top:22px}
   .ph{min-height:560px}
   .ph-copy{grid-template-columns:minmax(0,1fr);gap:18px;bottom:96px}
   .ph h1{font-size:clamp(38px,10.4vw,56px)}.ph h1 .ln{white-space:normal}
@@ -250,7 +250,7 @@
   .pfilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.pfilter button{padding:0 8px}
   .pc-tx{grid-template-columns:minmax(0,1fr)}.pc-tx small{grid-row:auto;grid-column:1;justify-self:start}
 }
-@media (max-height:700px){.np-main a{font-size:32px;line-height:1.12}.np-k{margin-bottom:14px}.np-sub{margin-top:20px}.np-btn{margin-top:20px}.np-in{padding-top:26px;padding-bottom:26px}}
+@media (max-height:700px){.np-main a{--nf:31px;line-height:1.14}.np-k{margin-bottom:14px}.np-sub{margin-top:20px}.np-btn{margin-top:20px}.np-in{padding-top:26px;padding-bottom:26px}}
 @media (prefers-reduced-motion:reduce){.ph-media,.ph-media>*,.ph .label,.ph-lead{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (max-width:360px){.nav-logo{width:60px;left:14px}}
 /* restoring a page from the back/forward cache: put the menu away without animating */
