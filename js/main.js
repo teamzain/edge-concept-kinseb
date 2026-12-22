@@ -42,13 +42,13 @@
       const h = location.hash; if (h) { window.EDGE.goTo(h); setTimeout(() => window.EDGE.goTo(h), 600); } }, wait);
     setTimeout(() => { const l = $('#loader'); if (l) l.remove(); body.classList.add('is-live'); lazyMedia(); }, wait + 1880);
   }
-  /* ---------- Hero video: the house builds once, then holds on the finished frame ---------- */
-  function playHero() { heroV.playbackRate = 1.35; if (heroV.currentTime > 0) heroV.currentTime = 0; tryPlay(); }
+  /* ---------- Hero video: a looping clip of the dig ---------- */
+  function playHero() { heroV.loop = true; if (heroV.currentTime > 0) heroV.currentTime = 0; tryPlay(); }
 
   /* ---------- Sections that move on by themselves: Process panels and the Commercial list ---------- */
   autoCycle($('#process'), $('#procPanels'), $$('#procPanels .pp'));
   const panes = $$('#comPanel .pane');
-  autoCycle($('#commercial'), $('#comList'), $$('#comList li'), i => panes.forEach((p, k) => p.classList.toggle('on', k === i)));
+  autoCycle($('#concrete'), $('#comList'), $$('#comList li'), i => panes.forEach((p, k) => p.classList.toggle('on', k === i)));
 
   /* ---------- On-site film: click or tap to pause, a label follows the pointer ---------- */
   const film = $('#film'), filmFrame = $('#filmFrame'), filmV = $('#filmVideo'), filmT = $('#filmToggle'), filmPin = $('.film-pin');

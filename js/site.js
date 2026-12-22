@@ -11,7 +11,7 @@
      A small bar at the bottom: logo, the name of the page (or section) and a menu icon. Opening it: the logo and icon fade,
      the bar shrinks to a square while the name rolls up into a close cross, and a dark panel grows upward out of it,
      then the button, label and links rise into it one after another. Closing runs the same steps backwards. */
-  const PAGES = [['about', 'About'], ['residential', 'Residential'], ['commercial', 'Commercial'], ['projects', 'Projects'], ['process', 'Process'], ['contact', 'Contact']];
+  const PAGES = [['about', 'About'], ['excavation', 'Excavation &amp; Utilities'], ['concrete', 'Concrete &amp; Demolition'], ['projects', 'Projects'], ['process', 'Process'], ['contact', 'Contact']];
   const href = p => p === 'home' ? 'index.html' : p + '.html';
   const word = '<svg viewBox="0 0 540.92 83.48"><use href="#edge-word"/></svg>';
   const nav = document.createElement('div'); nav.className = 'nav';
@@ -196,8 +196,8 @@
     go(Math.floor(n / 2));   // open on the middle project, so there are cards on both sides from the start
   }
 
-  /* ---------- Services panel (Residential, Commercial): tabs, a fanned photo stack, and a timer line that moves it on ----------
-     The open service's photo comes to the front; only its film plays. Hovering holds it; a link like residential.html#remodel opens that tab. */
+  /* ---------- Services panel (older service pages): tabs, a fanned photo stack, and a timer line that moves it on ----------
+     The open service's photo comes to the front; only its film plays. Hovering holds it; a link like excavation.html#septic opens that tab. */
   const tbx = $('#tbx');
   if (tbx) {
     const T = $$('.tb-t', tbx), P = $$('.tb-p', tbx), M = $$('.tb-m', tbx), num = $('.tb-n b', tbx), n = T.length; let cur = 0;
@@ -309,7 +309,7 @@
     '<path d="M4 16.500a8 8 0 0 1 16 0"/><path d="M2.500 16.500h19V19h-19z"/><path d="M10 8.800V5.500h4v3.300M10 8.800v3.700M14 8.800v3.700"/>',
     '<path d="M20 4C11 4.200 5 8.500 5 15.500c0 1.500.400 2.900 1.200 4C14 20 20 15 20 4z"/><path d="M3.500 21.500Q7 14 14.500 10"/>'];
   const AFF = [['Licensed Builder', 'State of Michigan', 0, 'a'], ['Builders Association', 'Member', 3, 'b'], ['Contractors Association', 'Member', 4, 'c'], ['Fully Insured', 'Liability and workers comp', 1, 'a'],
-    ['Remodelers Council', 'Member', 5, 'd'], ['Chamber of Commerce', 'Metro Detroit', 2, 'b'], ['Safety Council', 'Certified crew', 6, 'c'], ['Green Building', 'Trained installers', 7, 'd']];   // [name, line, icon, type style]
+    ['Excavating Contractors', 'Member', 5, 'd'], ['Chamber of Commerce', 'Metro Detroit', 2, 'b'], ['Safety Council', 'Certified crew', 6, 'c'], ['Concrete Association', 'Member', 7, 'd']];   // [name, line, icon, type style]
   const tile = ([n, s, k, v]) => `<div class="aff-i v-${v}"><svg viewBox="0 0 24 24" aria-hidden="true">${SHAPES[k]}</svg><span><b>${n}</b><small>${s}</small></span></div>`;
   [['#affA', AFF], ['#affB', [...AFF.slice(4), ...AFF.slice(0, 4)]]].forEach(([id, list]) => { const el = $(id); if (el) { const one = list.map(tile).join(''); el.innerHTML = `<div class="aff-track">${one}${one}</div>`; } });
 
@@ -340,6 +340,25 @@
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setX(90); glide(50, 1500);
       wTabs.slice(1).forEach(t => { new Image().src = `assets/img/${t.dataset.k}-after.jpg`; });   // warm the other projects once this is on screen
     } }), { threshold: .45 }).observe(ba);
+  }
+
+  /* ---------- Recent jobs (home): one photo per job; the tabs choose it, and it moves on by itself while in view ---------- */
+  const jobs = $('#jobs');
+  if (jobs) {
+    const im = $('#jobImg'), tag = $('#jobTag'), T = $$('#workTabs .wt'); let cur = 0, held = false, seen = false, busy = false, want = null, last = performance.now();
+    const src = t => `assets/img/stock/${t.dataset.k}.jpg`;
+    const show = async i => { last = performance.now(); if (busy) { want = i; return; }   // a click during a change is kept, and shown next
+      if (i === cur) return; busy = true; cur = i; const t = T[i];
+      T.forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
+      jobs.classList.add('swap'); await new Promise(r => setTimeout(r, RM ? 0 : 320));
+      await new Promise(r => { im.onload = im.onerror = r; im.src = src(t); });
+      im.alt = $('b', t).textContent; tag.textContent = $('span', t).textContent; jobs.classList.remove('swap'); busy = false;
+      if (want !== null) { const w = want; want = null; show(w); } };
+    T.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    [jobs, $('#workTabs')].forEach(el => { el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; }); el.addEventListener('pointerleave', () => { held = false; }); });
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) T.slice(1).forEach(t => { new Image().src = src(t); }); }), { threshold: .4 }).observe(jobs);
+    if (!RM) setInterval(() => { if (seen && !held && !busy && !document.hidden && performance.now() - last > 6000) show((cur + 1) % T.length); }, 500);
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) last = performance.now(); }), { threshold: .4 }).observe(jobs);   // the 6 seconds start when it comes into view
   }
 
   /* ---------- Service-area map and ZIP check ---------- */
@@ -434,13 +453,13 @@
     });
   }
 
-  /* ---------- Quote form (concept: nothing is sent). contact.html?type=Commercial&svc=2 opens on that service ---------- */
+  /* ---------- Quote form (concept: nothing is sent). contact.html?type=Concrete&svc=2 opens on that service ---------- */
   if ($('#quote')) {
     const SVC = {
-      Residential: ['New Home Construction', 'Home Remodeling and Renovations', 'Additions and Outdoor Spaces', 'Structural Repairs and Remediation'],
-      Commercial: ['Ground-Up Commercial Build', 'Tenant Build-Out or Fit-Up', 'Commercial Renovation or Retrofit', 'Facilities Maintenance and Repairs']
+      Excavation: ['Septic Field', 'Water Tap', 'Sewer Tap', 'Building Pad'],
+      Concrete: ['New Building Foundation', 'New Basement Walls', 'Concrete Driveway', 'Demolition']
     };
-    const q = new URLSearchParams(location.search), type0 = SVC[q.get('type')] ? q.get('type') : 'Residential';
+    const q = new URLSearchParams(location.search), type0 = SVC[q.get('type')] ? q.get('type') : 'Excavation';
     let paint = () => {};   // redraws the styled list below, when there is one
     const svc = $('#svc'), fillSvc = (t, i = 0) => { svc.innerHTML = SVC[t].map(s => `<option>${s}</option>`).join(''); svc.selectedIndex = clamp(i, 0, 3); paint(); };
     $$('#quote [name=type]').forEach(r => { r.checked = r.value === type0; r.addEventListener('change', () => fillSvc(r.value)); });
