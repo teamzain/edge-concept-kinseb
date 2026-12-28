@@ -346,7 +346,7 @@
   const jobs = $('#jobs');
   if (jobs) {
     const im = $('#jobImg'), tag = $('#jobTag'), T = $$('#workTabs .wt'); let cur = 0, held = false, seen = false, busy = false, want = null, last = performance.now();
-    const src = t => `assets/img/stock/${t.dataset.k}.jpg`;
+    const src = t => `assets/img/work/${t.dataset.k}.jpg`;
     const show = async i => { last = performance.now(); if (busy) { want = i; return; }   // a click during a change is kept, and shown next
       if (i === cur) return; busy = true; cur = i; const t = T[i];
       T.forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });

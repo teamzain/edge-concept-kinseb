@@ -3,7 +3,8 @@
 # The home page keeps its own dark design. It is only READ here (for the logo sprite, the quote form and the service-area map,
 # so each of those is defined in one place) and is never written. Page copy is concept placeholder text.
 # Services are the client's eight real ones, in two groups of four: Excavation & Utilities and Concrete & Demolition.
-# Photos and films: free stock (Unsplash photos, Pexels clips, listed in assets/img/stock/CREDITS.txt); every page has its own photos.
+# Photos and films: the client's own job photos and clips are in assets/img/work and assets/video/work-*.mp4 (cut by photos.py).
+# Slots with no fitting client photo still use free stock (Unsplash photos, Pexels clips, listed in assets/img/stock/CREDITS.txt).
 import io, re
 
 def rd(p): return io.open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
@@ -200,7 +201,8 @@ ICO.update({  # two more, on the same 24px grid: a drain pipe run and a cube of 
   'block': '<path d="M12 3.500 20 8v8l-8 4.500L4 16V8z"/><path d="M4 8l8 4.500L20 8M12 12.500v8"/>',
 })
 LOCATE = 'Buried lines are located and marked through MISS DIG 811 before any digging starts.'
-S = 'stock/'
+S = 'stock/'   # free stock
+W = 'work/'    # the client's own job photos
 pages = {}
 num = lambda n, u, t: f'<div><b><span data-count="{n}">{n}</span>{f"<small>{u}</small>" if u else ""}</b><span>{t}</span></div>'
 row = lambda ic, t, p: f'<li>{ico(ic)}<b>{t}</b><p>{p}</p></li>'
@@ -210,21 +212,21 @@ flush = lambda s: s.replace('class="w-sec"', 'class="w-sec flush"')
 # ---------------- About ----------------
 pages['about'] = page('about', 'About', 'Edge Contracting is a Metro Detroit excavation and concrete contractor: septic fields, water and sewer taps, building pads, foundations, basement walls, driveways and demolition.', f"""
 {hero('about', 'About', 'About Edge Contracting', ['One team, from', 'first site visit', 'to final grade.'], 'Excavation, underground utilities, concrete and demolition for homes and small commercial sites within 50 miles of Metro Detroit.',
-      S + 'about-hero.jpg', 'An excavator on a dirt site at sunrise')}
+      W + 'about-hero.jpg', 'A compact excavator on a newly laid stone base at dusk')}
 <section class="w-sec" id="overview" data-nav="Overview">
   {head_('Company overview', 'An excavation and concrete contractor for homes and small businesses.', 'Septic fields, water and sewer taps, building pads, foundations, basement walls, concrete driveways and demolition. One accountable team runs every job, from estimate to final grade.')}
   <div class="w-over">
-    <div class="w-ph rv">{img(S + 'about-overview.jpg', 'An excavator and a truck working on a lot between houses')}</div>
+    <div class="w-ph rv">{img(W + 'about-overview.jpg', 'A compact excavator and a track loader beside a pile of stone')}</div>
     <div>
       <div class="w-nums rv">{num(50, 'mi', 'Service radius')}{num(8, '', 'Core services')}{num(2, '', 'Sectors served')}{num(1, '', 'Accountable team')}</div>
       <div class="w-say rv"><div><p>“The person who prices your job is the person who runs it. We still work that way, and we keep our jobs close enough to visit every day.”</p><small>Our one rule <i>/ since the first crew</i></small></div><div class="w-ph">{img(S + 'about-quote.jpg')}</div></div>
     </div>
   </div>
 </section>
-{grow('What we do', 'The groundwork everything else is built on.', 'From a septic field behind one house to the pad and foundation for a new shop, the same crew and the same project lead see it through.', 'See Our Projects', 'projects.html', S + 'about-grow.jpg', 'What We Do')}
+{grow('What we do', 'The groundwork everything else is built on.', 'From a septic field behind one house to the pad and foundation for a new shop, the same crew and the same project lead see it through.', 'See Our Projects', 'projects.html', W + 'about-grow.jpg', 'What We Do')}
 <section class="w-sec wide" id="values" data-nav="How We Work">
   <div class="w-split">
-    <div class="w-ph rv">{img(S + 'about-split.jpg', 'A small excavator parked at the edge of a field')}</div>
+    <div class="w-ph rv">{img(W + 'about-split.jpg', 'A small excavator parked at the edge of a field')}</div>
     <div class="w-card rv">
       <p class="label">How we work</p><h2>Three things we don’t compromise on.</h2>
       <p>Every job gets the same care before, during and after the work.</p>
@@ -239,10 +241,10 @@ pages['about'] = page('about', 'About', 'Edge Contracting is a Metro Detroit exc
 <section class="w-sec wide flush" id="work" data-nav="Our Work">
   {head_('What we take on', 'Four kinds of work, one team.', 'Homes and small commercial sites across Metro Detroit, from Ann Arbor to Mount Clemens.')}
   <div class="w-tiles">
-    {tile(S + 'about-tile-utilities.jpg', 'Septic, water and sewer', 'Septic fields and service taps.', 'excavation.html')}
-    {tile(S + 'about-tile-pads.jpg', 'Building pads', 'Cleared, graded and compacted.', 'excavation.html#pads')}
-    {tile(S + 'about-tile-foundations.jpg', 'Foundations and basement walls', 'Footings, walls and slabs.', 'concrete.html')}
-    {tile(S + 'about-tile-demolition.jpg', 'Driveways and demolition', 'New concrete in, old structures out.', 'concrete.html#driveways')}
+    {tile(W + 'about-tile-utilities.jpg', 'Septic, water and sewer', 'Septic fields and service taps.', 'excavation.html')}
+    {tile(W + 'about-tile-pads.jpg', 'Building pads', 'Cleared, graded and compacted.', 'excavation.html#pads')}
+    {tile(W + 'about-tile-foundations.jpg', 'Foundations and basement walls', 'Footings, walls and slabs.', 'concrete.html')}
+    {tile(W + 'about-tile-demolition.jpg', 'Driveways and demolition', 'New concrete in, old structures out.', 'concrete.html#driveways')}
   </div>
 </section>
 {reviews(S + 'about-reviews.jpg')}
@@ -251,35 +253,35 @@ pages['about'] = page('about', 'About', 'Edge Contracting is a Metro Detroit exc
   ('Which areas do you cover?', 'Homes and small commercial sites within 50 miles of Metro Detroit. You can check your ZIP code on the contact page.'),
   ('Do I need to be there while you work?', 'Only for the first visit and the final walk-round. In between, your project lead sends a photo update at the end of every working day.'),
   ('What does a site visit cost?', 'Nothing. It’s free, it’s usually booked within a week, and there’s no obligation to go ahead.')])}
-""", S + 'about-hero.jpg', S + 'about-cta.jpg')
+""", W + 'about-hero.jpg', S + 'about-cta.jpg')
 
 # ---------------- Excavation & Utilities ----------------
 ask = lambda t, i: f'contact.html?type={t}&svc={i}'
 pages['excavation'] = page('excavation', 'Excavation &amp; Utilities', 'Septic fields, water taps, sewer taps and building pads across Metro Detroit, run by one crew and one project lead.', f"""
 {hero('excavation', 'Excavation', 'Excavation &amp; utilities', ['Septic fields,', 'water and sewer taps,', 'building pads.'], 'The digging and underground work that has to be right before anything gets built on top of it.',
-      S + 'exc-hero.jpg', 'An excavator working on a mound of earth under a grey sky',
+      W + 'exc-hero.jpg', 'An excavator on a graded site with the sun behind it',
       [(4, '', 'Excavation and utility services', 'layers'), (2, '', 'Sectors: homes and small commercial', 'hall'), (1, '', 'Project lead, start to finish', 'person'), (50, 'mi', 'Service radius', 'pin')])}
 <section class="w-sec wide" id="services" data-nav="Services">
   {head_('Four excavation services', 'What we dig, lay and grade.', 'Pick the one closest to your project. If it spans more than one, that’s normal: one team handles all of it.')}
   {svc([
-    dict(id='septic', icon='layers', media=vid('trench.mp4', S + 'poster-trench.jpg'), title='Septic fields',
+    dict(id='septic', icon='layers', media=vid('work-septic.mp4', W + 'poster-work-septic.jpg'), title='Septic fields',
          text='New septic fields and replacements for homes and small commercial sites: tank, drain field, backfill and final grade.',
          incl=['New systems', 'Field replacements', 'Tank and line installs', 'Backfill and grading'], pill=('Typical time on site', '3 to 5 days'), box=('Starts with', 'Site and soil review'),
          btn='Ask About a Septic Field', href=ask('Excavation', 0)),
-    dict(id='water', icon='pipe', media=img(S + 'exc-water.jpg', 'A new blue water main with valves in an open trench'), title='Water taps',
+    dict(id='water', icon='pipe', media=img(W + 'exc-water.jpg', 'A new service line laid in an open trench, with the excavator behind it'), title='Water taps',
          text='A new water service from the main to your building: the tap, the service line, and the trench put back as we found it.',
          incl=['Tap at the main', 'Service line to the building', 'Trenching and bedding', 'Surface restored'], pill=('Typical time on site', '1 to 2 days'), box=('Starts with', 'Utility locate'),
          btn='Ask About a Water Tap', href=ask('Excavation', 1)),
-    dict(id='sewer', icon='pipe', media=img(S + 'exc-sewer.jpg', 'An excavator beside pipe laid in a long trench'), title='Sewer taps',
+    dict(id='sewer', icon='pipe', media=img(W + 'exc-sewer.jpg', 'Looking down into a shored trench at an exposed pipe'), title='Sewer taps',
          text='A new connection to the municipal sewer: the tap, the lateral to the building, and the inspection before we backfill.',
          incl=['Tap at the main', 'Lateral to the building', 'Cleanouts', 'Inspection before backfill'], pill=('Typical time on site', '1 to 3 days'), box=('Starts with', 'Utility locate'),
          btn='Ask About a Sewer Tap', href=ask('Excavation', 2)),
-    dict(id='pads', icon='block', media=vid('atrench.mp4', S + 'poster-atrench.jpg'), title='Building pads',
+    dict(id='pads', icon='block', media=vid('work-pads.mp4', W + 'poster-work-pads.jpg'), title='Building pads',
          text='A cleared, graded and compacted pad, ready for a house, garage, pole barn or slab.',
          incl=['Clearing and stripping', 'Cut and fill', 'Compaction', 'Drainage away from the pad'], pill=('Typical time on site', '2 to 5 days'), box=('Starts with', 'Site walk and stakes'),
          btn='Ask About a Building Pad', href=ask('Excavation', 3))], 'Excavation')}
 </section>
-{floats('On every dig', 'What’s always included.', S + 'exc-float.jpg', [
+{floats('On every dig', 'What’s always included.', W + 'exc-float.jpg', [
   ('pin', 'Utilities located first', LOCATE),
   ('doc', 'Permits and inspections handled', 'We pull the permits, book the inspections and meet the inspector on site.'),
   ('camera', 'A photo update every day', 'A short message from your project lead at the end of each working day.'),
@@ -289,9 +291,9 @@ pages['excavation'] = page('excavation', 'Excavation &amp; Utilities', 'Septic f
 <section class="w-sec wide" id="work" data-nav="Recent Digs">
   {head_('Recent digs', 'The jobs we’re asked for most.', 'Septic replacements, service taps for new builds and building pads make up most of our excavation work. Finished jobs are on the projects page.')}
   <div class="w-tiles t3">
-    {tile(S + 'exc-tile-1.jpg', 'Septic fields', 'New fields and replacements.')}
-    {tile(S + 'exc-tile-2.jpg', 'Water and sewer taps', 'Service connections for new builds and upgrades.')}
-    {tile(S + 'exc-tile-3.jpg', 'Building pads', 'Cleared, graded and compacted.')}
+    {tile(W + 'exc-tile-1.jpg', 'Septic fields', 'New fields and replacements.')}
+    {tile(W + 'exc-tile-2.jpg', 'Water and sewer taps', 'Service connections for new builds and upgrades.')}
+    {tile(W + 'exc-tile-3.jpg', 'Building pads', 'Cleared, graded and compacted.')}
   </div>
 </section>
 {flush(faq('Questions about excavation.', 'Anything else, call us. The project lead who picks up is the one who would run your job.', [
@@ -299,30 +301,30 @@ pages['excavation'] = page('excavation', 'Excavation &amp; Utilities', 'Septic f
   ('Do you locate buried utilities first?', 'Always. Lines are located and marked through MISS DIG 811 before we dig, and we dig by hand close to anything that is marked.'),
   ('How long does a septic field take?', 'Most replacements take three to five days on site once the permit is in hand. You get a schedule before we start.'),
   ('What happens to my yard afterwards?', 'Trenches are backfilled, compacted and graded. We leave the site clean and ready for seed, sod or paving.')]))}
-""", S + 'exc-hero.jpg', S + 'exc-cta.jpg')
+""", W + 'exc-hero.jpg', W + 'exc-cta.jpg')
 
 # ---------------- Concrete & Demolition ----------------
 POURS = ['Footings', 'Foundation walls', 'Basement walls', 'Garage and shop slabs', 'Driveways and approaches', 'Sidewalks and pads', 'Garage and shed removal', 'House demolition']
 pages['concrete'] = page('concrete', 'Concrete &amp; Demolition', 'New building foundations, basement walls, concrete driveways and demolition for homes and small commercial sites in Metro Detroit.', f"""
 {hero('concrete', 'Concrete', 'Concrete &amp; demolition', ['Foundations,', 'walls, driveways', 'and demolition.'], 'Formed and poured by the same crew that dug the hole, or cleared so you can start again.',
-      S + 'con-hero.jpg', 'A concrete mixer truck and an excavator beside new foundation walls',
+      W + 'con-hero.jpg', 'New footings with reinforcing steel set out beside a brick building',
       [(4, '', 'Concrete and demolition services', 'block'), (2, '', 'Sectors: homes and small commercial', 'hall'), (1, '', 'Project lead, start to finish', 'person'), (50, 'mi', 'Service radius', 'pin')])}
 <section class="w-sec wide" id="services" data-nav="Services">
   {head_('Four concrete and demolition services', 'What we pour and what we clear.', 'We plan the work around your builder, your inspections and the weather, not the other way round.')}
   {svc([
-    dict(id='foundations', icon='block', media=vid('pour.mp4', S + 'poster-pour.jpg'), title='New building foundations',
+    dict(id='foundations', icon='block', media=vid('work-pour.mp4', W + 'poster-work-pour.jpg'), title='New building foundations',
          text='Footings, foundation walls and slabs for new homes, additions, garages and small commercial buildings.',
          incl=['Footings', 'Foundation walls', 'Slabs on grade', 'Drain tile and waterproofing'], pill=('Typical time on site', '1 to 2 weeks'), box=('Starts with', 'Plans and stakeout'),
          btn='Ask About a Foundation', href=ask('Concrete', 0)),
-    dict(id='basement-walls', icon='layers', media=img(S + 'con-walls.jpg', 'A newly poured concrete wall with the marks of the forms'), title='New basement walls',
+    dict(id='basement-walls', icon='layers', media=img(W + 'con-walls.jpg', 'Newly poured foundation walls beside a house'), title='New basement walls',
          text='Poured concrete basement walls for new builds, and replacement of walls that are bowing, cracked or leaking.',
          incl=['New poured walls', 'Wall replacement', 'Waterproofing', 'Backfill and grading'], pill=('Typical time on site', '1 to 2 weeks'), box=('Starts with', 'Inspection and measure'),
          btn='Ask About Basement Walls', href=ask('Concrete', 1)),
-    dict(id='driveways', icon='house', media=img(S + 'con-driveways.jpg', 'A wide concrete driveway in front of a modern house'), title='Concrete driveways',
+    dict(id='driveways', icon='house', media=img(W + 'con-driveways.jpg', 'A new concrete drive beside a newly built home'), title='Concrete driveways',
          text='New driveways and replacements: the old surface out, a compacted base in, then poured, finished and jointed.',
          incl=['Tear-out and haul-off', 'Compacted base', 'Pour and finish', 'Approaches and aprons'], pill=('Typical time on site', '2 to 4 days'), box=('Starts with', 'Measure and price'),
          btn='Ask About a Driveway', href=ask('Concrete', 2)),
-    dict(id='demolition', icon='hammer', media=vid('demo.mp4', S + 'poster-demo.jpg'), title='Demolition',
+    dict(id='demolition', icon='hammer', media=vid('work-demo.mp4', W + 'poster-work-demo.jpg'), title='Demolition',
          text='Houses, garages, sheds, slabs and old foundations taken down and hauled away, with the site left graded.',
          incl=['Houses and garages', 'Slabs and foundations', 'Haul-off and disposal', 'Site graded'], pill=('Typical time on site', '1 to 5 days'), box=('Starts with', 'Utility disconnects'),
          btn='Ask About Demolition', href=ask('Concrete', 3))], 'Concrete')}
@@ -331,13 +333,13 @@ pages['concrete'] = page('concrete', 'Concrete &amp; Demolition', 'New building 
   {head_('What we pour and remove', 'Eight things we’re asked for.', 'For homeowners, builders and small commercial sites.')}
   <ul class="w-cells">{''.join(f'<li class="rv"><small>{i + 1:02d}.</small><b>{s}</b></li>' for i, s in enumerate(POURS))}</ul>
 </section>
-{grow('Ready for the builder', 'Poured on the day your builder needs it.', 'We schedule the pour around the inspection, the weather and the trades coming in behind us.', 'Request a Quote', 'contact.html?type=Concrete', S + 'con-grow.jpg', 'On Schedule')}
+{grow('Ready for the builder', 'Poured on the day your builder needs it.', 'We schedule the pour around the inspection, the weather and the trades coming in behind us.', 'Request a Quote', 'contact.html?type=Concrete', W + 'con-grow.jpg', 'On Schedule')}
 <section class="w-sec wide" id="work" data-nav="Recent Work">
   {head_('Recent concrete work', 'What we pour and clear.', 'Foundations, driveways and tear-downs make up most of this side of our work. Finished jobs are on the projects page.')}
   <div class="w-tiles t3">
-    {tile(S + 'con-tile-1.jpg', 'Foundations', 'Footings, walls and slabs.')}
-    {tile(S + 'con-tile-2.jpg', 'Driveways and flatwork', 'Driveways, approaches and pads.')}
-    {tile(S + 'con-tile-3.jpg', 'Demolition', 'Houses, garages and old concrete.')}
+    {tile(W + 'con-tile-1.jpg', 'Foundations', 'Footings, walls and slabs.')}
+    {tile(W + 'con-tile-2.jpg', 'Driveways and flatwork', 'Driveways, approaches and pads.')}
+    {tile(W + 'con-tile-3.jpg', 'Demolition', 'Houses, garages and old concrete.')}
   </div>
 </section>
 {flush(faq('Questions about concrete and demolition.', 'Tell us what’s going on the site next. We plan the work back from it.', [
@@ -345,31 +347,31 @@ pages['concrete'] = page('concrete', 'Concrete &amp; Demolition', 'New building 
   ('Can you pour in cold weather?', 'Often, yes. We plan pours around the forecast and protect fresh concrete from frost. If the weather won’t allow it, we tell you before the truck is ordered.'),
   ('What happens to the debris?', 'Concrete, brick and clean fill are hauled away, and recycled where we can. The site is left graded, not as a hole.'),
   ('Are you insured?', 'Yes: general liability and workers’ comp, with certificates sent to you or your builder before we start.')]))}
-""", S + 'con-hero.jpg', S + 'con-cta.jpg')
+""", W + 'con-hero.jpg', S + 'con-cta.jpg')
 
 # ---------------- Projects ----------------
-ALL = [  # photo, name, kind, town, group, description (placeholder jobs, to be replaced with the client's own)
-  ('proj-1.jpg', 'Lakeview Septic Field', 'Septic field replacement', 'Milford', 'exc', 'A failed field replaced with a new tank and drain field, and the yard graded for seed.'),
-  ('proj-2.jpg', 'Cherry Hill Service Taps', 'Water and sewer taps', 'Canton', 'exc', 'Water and sewer run from the street to a new home before framing started.'),
-  ('proj-3.jpg', 'Pole Barn Pad', 'Building pad', 'Oxford', 'exc', 'A cleared, compacted pad for a new pole barn.'),
-  ('proj-4.jpg', 'Ridge Road Foundation', 'New foundation', 'Northville', 'con', 'Footings and foundation walls for a custom home.'),
-  ('proj-5.jpg', 'Elm Street Basement Walls', 'Basement walls', 'Novi', 'con', 'A bowing block wall replaced with poured concrete.'),
-  ('proj-6.jpg', 'Maple Street Driveway', 'Concrete driveway', 'Royal Oak', 'con', 'The old surface out, a new concrete driveway and approach in.'),
-  ('proj-7.jpg', 'Detached Garage Removal', 'Demolition', 'Dearborn', 'con', 'A failing garage taken down and the lot graded flat.'),
-  ('proj-8.jpg', 'Farmhouse Demolition', 'Demolition', 'Ypsilanti', 'con', 'An old house cleared to make way for a new build.'),
-  ('proj-9.jpg', 'Shop Site Pad', 'Building pad', 'Romulus', 'exc', 'Cut, fill and compaction for a small commercial shop.'),
-  ('proj-10.jpg', 'Flex Unit Slab', 'Foundation and slab', 'Ann Arbor', 'con', 'Forms, footing and slab for a light industrial unit.')]
+ALL = [  # photo, name, kind, sector, group, description. The photos are the client's own; names and captions describe what each photo shows, for the client to confirm.
+  ('proj-1.jpg', 'Septic Tank Install', 'Septic system', 'Residential', 'exc', 'A new tank set in the ground and piped, ready for inspection and backfill.'),
+  ('proj-2.jpg', 'Service Line Trench', 'Water and sewer taps', 'Commercial', 'exc', 'A new service line laid in an open trench and bedded before backfill.'),
+  ('proj-3.jpg', 'New Home Building Pad', 'Building pad', 'Residential', 'exc', 'A lot stripped and cut, with a stone base laid for a new house.'),
+  ('proj-4.jpg', 'Addition Footings', 'New foundation', 'Commercial', 'con', 'Footings and reinforcing steel set out for an addition to an existing building.'),
+  ('proj-5.jpg', 'Foundation Walls', 'Basement walls', 'Residential', 'con', 'New foundation walls formed and poured for a home addition.'),
+  ('proj-6.jpg', 'Driveway and Approach', 'Concrete driveway', 'Residential', 'con', 'A new concrete drive poured beside a row of new homes.'),
+  ('proj-7.jpg', 'Shop Floor Slab', 'Foundation and slab', 'Commercial', 'con', 'The base graded, the vapour barrier down and the mesh set, ready for the pour.'),
+  ('proj-8.jpg', 'House Demolition', 'Demolition', 'Residential', 'con', 'A house taken down and hauled away, with the lot left clear.'),
+  ('proj-9.jpg', 'Commercial Building Pad', 'Building pad', 'Commercial', 'exc', 'A raised pad built up, graded and compacted beside an existing lot.'),
+  ('proj-10.jpg', 'Park Site Grading', 'Site grading', 'Commercial', 'exc', 'A park site graded and shaped around new play equipment.')]
 FEAT = [ALL[i] for i in (0, 3, 5, 7, 2, 9)]
 GROUP = {'exc': 'Excavation', 'con': 'Concrete'}
 def post(ph, name, kind, where, t, _d):
-    return f'    <article class="w-post rv" data-t="{t}"><div class="w-post-md"><img src="assets/img/{S}{ph}" alt="{name}" loading="lazy"><span class="w-tag">{GROUP[t]}</span></div><h3>{name}</h3><p>{kind} · {where}</p></article>'
+    return f'    <article class="w-post rv" data-t="{t}"><div class="w-post-md"><img src="assets/img/{W}{ph}" alt="{name}" loading="lazy"><span class="w-tag">{GROUP[t]}</span></div><h3>{name}</h3><p>{kind} · {where}</p></article>'
 FILTER = '<div class="w-filter rv" id="wFilter" role="group" aria-label="Filter projects"><button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="exc" aria-pressed="false">Excavation &amp; Utilities</button><button type="button" data-f="con" aria-pressed="false">Concrete &amp; Demolition</button></div>'
 pages['projects'] = page('projects', 'Projects', 'Recent excavation, utility, concrete and demolition projects by Edge Contracting across Metro Detroit.', f"""
 {hero('projects', 'Projects', 'Projects', ['Recent work across', 'Metro Detroit.'], 'Septic fields, service taps, building pads, foundations, driveways and demolition, for homes and small commercial sites.',
-      S + 'proj-hero.jpg', 'A wide graded dirt site with a machine working in the distance')}
+      W + 'proj-hero.jpg', 'A wide graded dirt site beside a park')}
 <section class="w-sec wide" id="finest" data-nav="Finest Work">
   {head_('Featured', 'Our finest work.', 'Six recent jobs. Use the arrows, or swipe.')}
-  {deck([(n, d, f'{k} &nbsp;·&nbsp; {w}', S + ph, n) for ph, n, k, w, _t, d in FEAT], 'project')}
+  {deck([(n, d, f'{k} &nbsp;·&nbsp; {w}', W + ph, n) for ph, n, k, w, _t, d in FEAT], 'project')}
 </section>
 <section class="w-sec wide" id="grid" data-nav="All Projects">
   {head_('All projects', 'Ten recent jobs.', cls='bar', extra=FILTER)}
@@ -378,16 +380,16 @@ pages['projects'] = page('projects', 'Projects', 'Recent excavation, utility, co
   </div>
 </section>
 {reviews(S + 'proj-reviews.jpg', 'What our clients say.').replace('class="w-sec wide"', 'class="w-sec wide flush"')}
-""", S + 'proj-hero.jpg', S + 'proj-cta.jpg')
+""", W + 'proj-hero.jpg', S + 'proj-cta.jpg')
 
 # ---------------- Process ----------------
 STEPS = [('Walk and price', 'We start on your site. We measure, check access and what’s underground, and come back with a written scope and a fixed price, usually within a week.', 'Week 1', S + 'proc-step-1.jpg', 'A ruler lying across a set of site plans'),
          ('Permits and locates', 'We pull the permits and have buried utilities located and marked through MISS DIG 811 before a machine moves.', 'Weeks 1 to 2', S + 'proc-step-2.jpg', 'A surveying instrument set up on a site'),
-         ('Dig, connect and pour', 'One crew, one project lead, and an update from them at the end of every working day, with photos.', 'Week 3', S + 'proc-step-3.jpg', 'A concrete mixer truck'),
-         ('Inspect, backfill and grade', 'Inspections are passed before anything is covered. Then we backfill, compact and grade, and walk it with you.', 'Week 4', S + 'proc-step-4.jpg', 'A compactor rolling a new surface')]
+         ('Dig, connect and pour', 'One crew, one project lead, and an update from them at the end of every working day, with photos.', 'Week 3', W + 'proc-step-3.jpg', 'An excavator digging beside a house under construction'),
+         ('Inspect, backfill and grade', 'Inspections are passed before anything is covered. Then we backfill, compact and grade, and walk it with you.', 'Week 4', W + 'proc-step-4.jpg', 'The ground backfilled and graded along the side of a house')]
 pages['process'] = page('process', 'Process', 'How an Edge Contracting project runs: site visit and price, permits and utility locates, the dig or pour, then inspection, backfill and grade.', f"""
 {hero('process', 'Process', 'How a project runs', ['Four steps, from', 'first site visit', 'to final grade.'], 'The same four steps on every job, whether it’s one water tap or the pad and foundation for a new building.',
-      S + 'proc-hero.jpg', 'A row of excavators lined up on a site')}
+      W + 'proc-hero.jpg', 'Excavators and loaders lined up in the yard')}
 <section class="w-sec wide" id="steps" data-nav="Four Steps">
   {head_('The four steps', 'What happens, and when.', 'Timings are for a typical septic field. You get your own schedule before we start.')}
   {deck(STEPS, 'step')}
@@ -418,17 +420,17 @@ pages['process'] = page('process', 'Process', 'How an Edge Contracting project r
   ('Do you take a deposit?', 'A deposit secures your start date, then payments follow the four steps, so you only pay for work that’s done.'),
   ('What if something unexpected comes up?', 'We stop, show you, and price it in writing. Nothing extra goes ahead without your sign-off.'),
   ('Is the work guaranteed?', 'Yes. Our workmanship is guaranteed in writing, and we come back if anything we built isn’t right.')]))}
-""", S + 'proc-hero.jpg', S + 'proc-cta.jpg')
+""", W + 'proc-hero.jpg', S + 'proc-cta.jpg')
 
 # ---------------- Contact ----------------
 home_contact = re.search(r'<section class="contact" id="contact".*?</section>', home, re.S).group(0)
 home_area = re.search(r'<div class="area-in">.*?</svg>\n    </div>\n  </div>', home, re.S).group(0)
 form = re.search(r'<form class="form rv" id="quote".*?</form>', home_contact, re.S).group(0)
 form = form.replace('novalidate>', 'novalidate>\n    <p>Tell us a little about the job. A project lead replies within one working day.</p>', 1)
-run = ''.join(f'<div class="w-ph">{img(f"{S}contact-run-{i}.jpg")}</div>' for i in range(1, 9))
+run = ''.join(f'<div class="w-ph">{img(f"{W}contact-run-{i}.jpg")}</div>' for i in range(1, 9))
 pages['contact'] = page('contact', 'Contact', 'Request a quote from Edge Contracting, check your ZIP code is in our 50-mile service area, or call (313) 555-0100.', f"""
 {hero('contact', 'Contact', 'Contact', ['Tell us about', 'your site.'], 'Send the form, call, or check your ZIP code first. A project lead gets back to you within one working day.',
-      S + 'contact-hero.jpg', 'A newly built house standing on a fresh foundation', short=True, quote='#quote')}
+      W + 'contact-hero.jpg', 'A row of newly built homes on a freshly graded site', short=True, quote='#quote')}
 <section class="w-sec" id="contact" data-nav="Quote Form">
   <div class="w-contact">
     <div>
@@ -449,7 +451,7 @@ pages['contact'] = page('contact', 'Contact', 'Request a quote from Edge Contrac
   </div>
 </section>
 <div class="w-run" aria-hidden="true"><div class="w-run-in">{run}{run}</div></div>
-""", S + 'contact-hero.jpg')
+""", W + 'contact-hero.jpg')
 
 for slug, html in pages.items():
     assert 'index.html' in html and html.count('<h1') == 1, slug
