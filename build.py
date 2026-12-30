@@ -46,10 +46,17 @@ def vid(src, poster):   # lazy films: they load and play only while on screen (s
 lines = lambda ls: ' '.join(f'<span class="ln"><span>{l}</span></span>' for l in ls)   # the space keeps the words apart for screen readers
 
 # ---------- page shell ----------
+# The Google tag Kinseb set up for this site. It goes first in <head> on every page;
+# index.html carries its own copy, so change both together.
+GTAG = '''<!-- Google tag (Tag Manager container GTM-KWNKD9VT) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWNKD9VT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>'''
+
 def head(title, desc, hero_img):
     return f'''<!doctype html>
 <html lang="en">
 <head>
+{GTAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Edge Contracting, Metro Detroit</title>
